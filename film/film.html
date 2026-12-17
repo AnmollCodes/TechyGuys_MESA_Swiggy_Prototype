@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>MESA Campus explainer</title>
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  canvas{display:block}
+</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="facts.js"></script>
+<script src="draw.js"></script>
+<script src="scenes.js"></script>
+<script src="script.js"></script>
+<script>
+/* The film is a pure function of time. render(t) draws the frame for
+   second t and nothing else; the capture loop sets t and asks for a
+   picture. No requestAnimationFrame, no CSS transition, no Date.now. */
+var cv = document.getElementById("c"), g = cv.getContext("2d");
+
+/** The cue covering time t, with its own progress from 0 to 1. */
+function cueAt(t) {
+  for (var i = 0; i < SCRIPT.cues.length; i++) {
+    var c = SCRIPT.cues[i];
+    if (t >= c.start && t < c.start + c.dur) {
+      return { cue: c, u: (t - c.start) / c.dur, index: i };
+    }
+  }
+  var last = SCRIPT.cues[SCRIPT.cues.length - 1];
+  return { cue: last, u: 1, index: SCRIPT.cues.length - 1 };
+}
+
+/* A caption band, so the film carries its argument with the sound off.
+   It is burned in rather than a subtitle track because a judge may watch
+   this in a browser tab with no controls. */
+function caption(g, str, u) {
+  if (!str) return;
+  var inP = easeOut(span(u, 0.04, 0.16));
+  var outP = 1 - easeOut(span(u, 0.90, 1.0));
+  var a = Math.min(inP, outP);
+  if (a <= 0.01) return;
+  var font = "500 34px 'Fira Sans','DejaVu Sans',sans-serif";
+  var lines = wrap(g, str, 1360, font);
+  var lh = 46, boxH = lines.length * lh + 42;
+  var y = 1080 - 56 - boxH;
+  g.save();
+  g.globalAlpha = a * 0.9;
+  roundRect(g, (1920 - 1440) / 2, y, 1440, boxH, 16);
+  g.fillStyle = "rgba(10,8,6,.82)"; g.fill();
+  g.globalAlpha = a;
+  for (var i = 0; i < lines.length; i++) {
+    g.font = font; g.fillStyle = "#FFF4EC"; g.textAlign = "center";
+    g.fillText(lines[i], 960, y + 34 + i * lh + 12);
+  }
+  g.restore();
+}
+
+/* A thin progress rule, so a reviewer can see how much is left. */
+function progress(g, t) {
+  var f = clamp(t / SCRIPT.total, 0, 1);
+  g.fillStyle = "rgba(255,255,255,.14)"; g.fillRect(0, 1074, 1920, 6);
+  g.fillStyle = C.orange; g.fillRect(0, 1074, 1920 * f, 6);
+}
+
+window.render = function (t) {
+  var at = cueAt(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, 1920, 1080);
+  SCENES[at.cue.id](g, at.u);
+
+  /* A short dip to black between cues hides the hard cut between two
+     very different scenes without a gimmicky wipe. */
+  var fade = 0;
+  if (at.u < 0.035) fade = 1 - at.u / 0.035;
+  if (at.u > 0.975) fade = (at.u - 0.975) / 0.025;
+  if (t < 0.6) fade = Math.max(fade, 1 - t / 0.6);
+  if (t > SCRIPT.total - 0.8) fade = Math.max(fade, (t - (SCRIPT.total - 0.8)) / 0.8);
+  if (fade > 0) {
+    g.fillStyle = "rgba(0,0,0," + clamp(fade, 0, 1) + ")";
+    g.fillRect(0, 0, 1920, 1080);
+  }
+  caption(g, at.cue.cap, at.u);
+  progress(g, t);
+};
+
+/** Render a run of frames and hand them back as JPEG data, so the
+    capture does one round trip per batch instead of one per frame. */
+window.batch = function (startFrame, count, fps) {
+  var out = [];
+  for (var i = 0; i < count; i++) {
+    window.render((startFrame + i) / fps);
+    out.push(cv.toDataURL("image/jpeg", 0.9).slice(23));
+  }
+  return out;
+};
+
+window.READY = true;
+</script>
+</body></html>

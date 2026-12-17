@@ -1,0 +1,101 @@
+MESA Campus, narration script
+Swiggy Food for Thought Challenge 2.0
+
+Total running time 2 minutes 38 seconds. 340 words at about 130 words per minute.
+
+Read each line to start on its timecode. The picture is cut to these
+timings, so a take that lands within a second of each mark will sit
+correctly against the animation with no re-editing.
+
+Tone: measured and plain. This is an argument, not an advertisement.
+Let the silence after each figure do its work rather than pushing the pace.
+
+========================================================================
+
+[00:00.000]  OPEN  (11.5 seconds, 24 words)
+
+    Eight in the evening. One hostel block. Twenty three students get hungry at the same time, because the mess closed at half past seven.
+
+    on screen: 8:00 PM. One hostel block. Twenty three students, all hungry at once.
+
+------------------------------------------------------------------------
+
+[00:11.500]  RIDERS  (10.3 seconds, 21 words)
+
+    So twenty three of them open Swiggy. Twenty three separate orders. Twenty three riders, climbing the same staircase, inside forty minutes.
+
+    on screen: 23 orders. 23 riders. One staircase. Forty minutes.
+
+------------------------------------------------------------------------
+
+[00:21.800]  WALL  (18.6 seconds, 41 words)
+
+    Each student pays forty five rupees of delivery on a one hundred and forty nine rupee meal. On a bill that size, that is not a line item. That is the decision. Most nights the order is never placed at all.
+
+    on screen: ₹45 delivery on a ₹149 meal is not a line item. It is the decision.
+
+------------------------------------------------------------------------
+
+[00:40.400]  SWIGGY  (14.4 seconds, 31 words)
+
+    Swiggy's side is worse. Twenty three rider trips cost one thousand and thirty five rupees. On an order that small, Swiggy's contribution is three rupees fifty three. Two point four percent.
+
+    on screen: 23 trips cost Swiggy ₹1,035. Contribution per order: ₹3.53.
+
+------------------------------------------------------------------------
+
+[00:54.800]  INSIGHT  (16.1 seconds, 35 words)
+
+    But look at what is already true. Same building. Same gate. Same thirty minute window. Swiggy spends heavily to manufacture this density in cities. A hostel block hands it over free, every night of term.
+
+    on screen: Swiggy pays to create density in cities. A campus gives it away free.
+
+------------------------------------------------------------------------
+
+[01:10.900]  PRODUCT  (16.9 seconds, 37 words)
+
+    MESA Campus is one more tab inside Swiggy. A pool opens for your block. You add what you want. You see your own share costed line by line before anything is placed. You pay only your share.
+
+    on screen: A fifth tab inside Swiggy. One pool, one block, one window.
+
+------------------------------------------------------------------------
+
+[01:27.800]  SPLIT  (19.0 seconds, 42 words)
+
+    The delivery fee splits twenty three ways. Forty five rupees becomes two. The platform fee splits with it. You pay one hundred and forty three instead of two hundred and sixteen, and not one rupee of that is a Swiggy funded discount.
+
+    on screen: ₹216 alone. ₹143 pooled. No discount anywhere in that.
+
+------------------------------------------------------------------------
+
+[01:46.800]  ONETRIP  (12.4 seconds, 26 words)
+
+    One cart. One kitchen. One rider. One trip to the gate. Twenty two rider trips released, not cut, free for other demand in the same hour.
+
+    on screen: 22 rider trips released, not cut.
+
+------------------------------------------------------------------------
+
+[01:59.200]  ECONOMICS  (21.5 seconds, 48 words)
+
+    Swiggy's delivery cost on the same food falls by eighty seven percent. Contribution per order goes from three rupees fifty three to twenty eight rupees thirty nine. Swiggy says its own margin gains come from higher order density and shorter delivery distances. This is a machine for both.
+
+    on screen: Contribution per order: ₹3.53 to ₹28.39. Delivery cost down 87%.
+
+------------------------------------------------------------------------
+
+[02:20.700]  SERVERS  (10.7 seconds, 22 words)
+
+    And it runs on what Swiggy has already opened. Food, Instamart, Dineout and Scenes. Four servers, one protocol, one identity, one agent.
+
+    on screen: Four Swiggy MCP servers. One agent. Zero app switching.
+
+------------------------------------------------------------------------
+
+[02:31.400]  CLOSE  (7.0 seconds, 13 words)
+
+    One block. One window. One rider. One trip. Twenty three dinners. MESA Campus.
+
+    on screen: One block. One window. One rider. One trip. 23 dinners.
+
+------------------------------------------------------------------------
