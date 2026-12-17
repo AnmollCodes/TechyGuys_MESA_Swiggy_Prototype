@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MESA Campus · Business Case</title>
+<style>
+/* Charter is a humanist transitional face cut for print at small sizes, which
+   is what a document read on paper and on a laptop both need. Fira Sans
+   carries the headings: humanist, warm, and not the geometric sans that every
+   generated deck reaches for. Nothing here is decorative. */
+@page { size: A4; margin: 0; }
+
+:root{
+  --ink:#15120E;        /* near black with warmth, for body text */
+  --mid:#56504B;        /* secondary prose and captions */
+  --faint:#948D86;      /* table rules and meta */
+  --rule:#DFD9D3;
+  --orange:#FF5200;     /* Swiggy’s own orange, used only to carry meaning */
+  --tint:#FFF6F1;
+}
+*{ box-sizing:border-box; }
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{
+  margin:0; background:#fff; color:var(--ink);
+  font-family:"Fira Sans","DejaVu Sans",Arial,sans-serif;
+  font-size:10.1pt; line-height:1.62; font-weight:400;
+  font-feature-settings:"kern" 1;
+  text-rendering:optimizeLegibility;
+}
+.sheet{ max-width:168mm; margin:0 auto; }
+
+/* ---------- masthead ---------- */
+.mast{ margin-bottom:14mm; padding-top:6mm; }
+.mast .mark{
+  font-family:"Fira Sans","DejaVu Sans",sans-serif; font-weight:700; font-size:10pt;
+  letter-spacing:.01em; color:var(--orange);
+}
+.mast h1{
+  font-family:"Fira Sans","DejaVu Sans",sans-serif; font-weight:600;
+  font-size:26pt; line-height:1.1; letter-spacing:-.018em;
+  margin:5mm 0 3mm;
+}
+.mast .stand{
+  font-size:12pt; line-height:1.5; color:var(--mid); max-width:140mm; margin:0;
+}
+.mast .bar{ height:3px; background:var(--orange); width:34mm; margin:7mm 0 6mm; }
+table.meta{ border-collapse:collapse; font-family:"Fira Sans","DejaVu Sans",sans-serif; font-size:8.6pt; }
+table.meta td{ padding:1.6mm 9mm 1.6mm 0; vertical-align:top; color:var(--mid); }
+table.meta td.k{ color:var(--faint); white-space:nowrap; }
+table.meta td.v{ color:var(--ink); font-weight:500; }
+
+/* ---------- sections ---------- */
+h2{
+  font-family:"Fira Sans","DejaVu Sans",sans-serif; font-weight:600; font-size:14.5pt;
+  letter-spacing:-.01em; margin:11mm 0 3.5mm; padding-top:3mm;
+  border-top:1px solid var(--rule); break-after:avoid;
+}
+h2 .n{ color:var(--orange); font-variant-numeric:tabular-nums; margin-right:3.5mm; font-weight:700; }
+h3{
+  font-family:"Fira Sans","DejaVu Sans",sans-serif; font-weight:600; font-size:10.6pt;
+  margin:6mm 0 2mm; break-after:avoid;
+}
+p{ margin:0 0 3.4mm; max-width:146mm; }
+p.lead{ font-size:11.2pt; line-height:1.55; color:var(--ink); }
+.small{ font-size:9pt; color:var(--mid); }
+em{ font-style:italic; }
+strong{ font-weight:700; }
+a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--orange); }
+
+ul,ol{ margin:0 0 3.5mm; padding-left:6mm; max-width:146mm; }
+li{ margin-bottom:1.6mm; }
+li::marker{ color:var(--faint); }
+
+/* a claim set off from the prose because the reader will come back to it */
+.claim{
+  border-left:3px solid var(--orange); padding:1mm 0 1mm 5mm;
+  margin:5.5mm 0; font-size:11pt; line-height:1.55; max-width:144mm;
+}
+
+/* ---------- tables ---------- */
+table.d{ border-collapse:collapse; width:100%; margin:4mm 0 3mm; font-size:9.3pt;
+  font-family:"Fira Sans","DejaVu Sans",sans-serif; break-inside:avoid; }
+table.d caption{
+  caption-side:top; text-align:left; font-size:9pt; font-weight:600;
+  color:var(--ink); padding-bottom:2mm;
+}
+table.d th{
+  text-align:left; font-weight:600; padding:2mm 3mm; background:var(--tint);
+  border-bottom:1px solid var(--rule); white-space:nowrap;
+}
+table.d td{ padding:1.9mm 3mm; border-bottom:1px solid #EFEBE7; vertical-align:top; }
+table.d td.nw{ white-space:nowrap; }
+table.d td.n, table.d th.n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+table.d tr.tot td{ border-top:1.4px solid var(--ink); border-bottom:none; font-weight:700; }
+table.d tr:last-child td{ border-bottom:none; }
+.note{ font-size:8.4pt; line-height:1.5; color:var(--faint); margin:1.5mm 0 5mm;
+  font-family:"Fira Sans","DejaVu Sans",sans-serif; max-width:146mm; }
+
+/* a figure the reader is meant to remember, stated once at full size */
+.big{ display:flex; gap:12mm; margin:5mm 0 4mm; break-inside:avoid; }
+.big div{ flex:1; }
+.big .v{ font-family:"Fira Sans","DejaVu Sans",sans-serif; font-weight:600; font-size:20pt;
+  letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums; }
+.big .l{ font-family:"Fira Sans","DejaVu Sans",sans-serif; font-size:8.5pt; color:var(--mid);
+  margin-top:2mm; line-height:1.4; }
+
+.brk{ break-before:page; }
+footer.src{ margin-top:10mm; padding-top:3mm; border-top:1px solid var(--rule);
+  font-size:8.4pt; color:var(--mid); font-family:"Fira Sans","DejaVu Sans",sans-serif; }
+footer.src li{ margin-bottom:1.4mm; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="mast">
+  <div class="mark">MESA Campus</div>
+  <h1>One block, one window,<br>one rider, one trip.</h1>
+  <p class="stand">A business case for pooling campus food demand inside the Swiggy app,
+    built on the four Model Context Protocol servers Swiggy opened to agents.</p>
+  <div class="bar"></div>
+  <table class="meta">
+    <tr><td class="k">Submitted to</td><td class="v">Swiggy Food for Thought Challenge 2.0</td></tr>
+    <tr><td class="k">Author</td><td class="v">Anmol Agarwal</td></tr>
+    <tr><td class="k">Date</td><td class="v">December 2026</td></tr>
+    <tr><td class="k">Status</td><td class="v">Working prototype on live Swiggy MCP endpoints</td></tr>
+  </table>
+</header>
+
+<h2><span class="n">1</span>Summary</h2>
+
+<p class="lead">Swiggy’s food delivery business now earns a 7.7 percent contribution margin
+and its best ever quarterly adjusted EBITDA of ₹341 crore. Swiggy attributes that improvement
+to two things in its own words: higher order density and shorter delivery distances. Campus
+hostels are the densest unserved demand in the country, and today Swiggy serves them one
+rider at a time.</p>
+
+<p>MESA Campus pools the orders inside a single hostel block into one window, one cart and
+one rider trip. Students pay roughly a third less without a rupee of platform funded discount.
+Swiggy’s delivery cost on the same food falls by about eighty seven percent, because twenty
+three handovers at one gate cost what one handover costs, not twenty three.</p>
+
+<div class="claim">On a twenty three student pool of ₹149 orders, contribution per order rises
+from ₹3.53 to ₹28.39. The student’s bill falls from ₹216 to ₹143. Neither number comes from a
+discount. Both come from removing twenty two rider trips.</div>
+
+<p>We are not asking Swiggy to build a new app or to change its fee structure. MESA Campus is a
+fifth tab that talks to Swiggy Food, Instamart, Dineout and Scenes through the agent interface
+Swiggy already published. The prototype in this submission calls those four servers live.</p>
+
+<h2><span class="n">2</span>The problem, in Swiggy’s own reported numbers</h2>
+
+<p>Three facts from Swiggy’s recent shareholder letters frame the opportunity. We take them in
+the order that matters.</p>
+
+<h3>Frequency is the metric that will not move</h3>
+
+<p>Platform frequency over the last five reported quarters ran 4.10, 4.04, 4.01, 3.92 and 4.01
+orders per user per month. Across those same quarters food delivery gross order value grew 17.7
+percent year on year to ₹10,054 crore, and monthly transacting users grew to 19.8 million.</p>
+
+<p>Read together, growth is arriving through larger baskets and more users, not through the users
+already on the platform ordering more often. Average order value and user count are both being
+worked hard. Frequency has been held inside a tenth of a point for more than a year.</p>
+
+<h3>Small orders are where the economics break</h3>
+
+<p>A student ordering a ₹149 meal alone is far below food delivery average order value, and the
+delivery cost on that order is close to fixed. One rider, one pickup, one drop, one staircase.
+That is why a ₹45 delivery fee buys Swiggy a contribution of a few rupees on an order of that
+size, while the same rider economics on a larger basket are comfortable.</p>
+
+<p>Swiggy is already chasing this segment deliberately. Bolt and the 99 Store together accounted
+for more than a quarter of food delivery volumes last quarter. The strategic question that
+follows is how low average order value becomes profitable rather than merely high volume.</p>
+
+<h3>Students are rationed by fees, not by appetite</h3>
+
+<p>The fee on a ₹149 order is not a line item to a hosteller, it is the decision. Swiggy has
+said the total cost of service to users, delivery and membership together, has held at about
+five to six percent of average order value for three years. On a ₹700 basket that is invisible.
+On a ₹149 basket it is not, and the order simply does not get placed.</p>
+
+<h2><span class="n">3</span>Why a campus is different from a city</h2>
+
+<p>Everything Swiggy spends to manufacture density in cities already exists on a campus, for
+free and permanently.</p>
+
+<table class="d">
+  <caption>What density costs to create, by setting</caption>
+  <tr><th>Condition</th><th>City neighbourhood</th><th>Hostel block</th></tr>
+  <tr><td>Customers per building</td><td>a handful</td><td>40 to 120</td></tr>
+  <tr><td>Walking distance between drops</td><td>minutes, lifts, gates, parking</td><td>one staircase</td></tr>
+  <tr><td>Demand timing</td><td>spread across the evening</td><td>mess timings, two sharp windows</td></tr>
+  <tr><td>Cost to achieve this density</td><td>discounts, darkstores, fleet</td><td>nil</td></tr>
+  <tr><td>Who organises the group order today</td><td>nobody</td><td>a student, in a group chat</td></tr>
+</table>
+<p class="note">Campus demand is already pooled socially. It reaches Swiggy unpooled because nothing
+in the app accepts it that way.</p>
+
+<p>The pooling happens whether or not Swiggy participates. One student collects names in a group
+chat, one student pays, and the money is chased over the following week. The order Swiggy
+receives is a single large order from one named customer, or more often nineteen small ones. The
+coordination is real and the platform sees none of it.</p>
+
+<h2><span class="n">4</span>What MESA Campus is</h2>
+
+<p>A pool is a block, a kitchen and a closing time. A student opens the pool tab, sees the pool
+already filling for their block, adds what they want, sees their own share costed line by line
+before anything is placed, and pays only their share. When the window closes, one cart goes to
+the kitchen and one rider makes one trip to the gate.</p>
+
+<ol>
+  <li><strong>Pool opens.</strong> A block captain or the agent opens a window against a kitchen
+    that actually delivers to that address.</li>
+  <li><strong>Students join.</strong> Each person adds their own items. The live pool size and the
+    closing time are visible to everyone in the block.</li>
+  <li><strong>Fair Split computes.</strong> Each share is the person’s own food, plus their exact
+    fraction of the delivery fee and the platform fee, plus tax on their own line. Nobody
+    subsidises anybody.</li>
+  <li><strong>The pool funds itself.</strong> Shares are collected before the order exists. No
+    student carries the group’s money or the risk of being repaid.</li>
+  <li><strong>One order, one rider, one gate.</strong> A single consolidated cart, a single
+    pickup, a single drop, collected by name at the pool point.</li>
+</ol>
+
+<p>The same mechanism extends across the other three surfaces Swiggy opened. A block basket on
+Instamart replaces twenty separate ₹220 baskets with one. A Dineout table for fourteen is
+costed and collected before anyone sits down. Scenes tickets are pooled and split the same way,
+sorted by what a student can actually pay rather than by proximity.</p>
+
+<h2><span class="n">5</span>Unit economics, with the working shown</h2>
+
+<p>Every figure in this section comes from the same engine that runs in the prototype. The engine
+exists twice, once in Python on the server and once in JavaScript in the browser, and a test
+asserts the two agree to the paisa on hundreds of randomly generated pools. The numbers below
+are therefore reproducible rather than asserted.</p>
+
+<h3>The student’s side</h3>
+
+<table class="d">
+  <caption>One student’s bill on a ₹149 order, alone and in a twenty three student pool</caption>
+  <tr><th>Line</th><th class="n">Alone</th><th class="n">Pooled</th></tr>
+  <tr><td>Food</td><td class="n">149.00</td><td class="n">149.00</td></tr>
+  <tr><td>Block rate, 10 percent off food at fifteen covers</td><td class="n">0.00</td><td class="n">−14.90</td></tr>
+  <tr><td>Delivery fee</td><td class="n">45.00</td><td class="n">1.96</td></tr>
+  <tr><td>Platform fee</td><td class="n">15.00</td><td class="n">0.66</td></tr>
+  <tr><td>GST and other charges</td><td class="n">7.45</td><td class="n">6.71</td></tr>
+  <tr class="tot"><td>Student pays</td><td class="n">216.45</td><td class="n">143.43</td></tr>
+</table>
+<p class="note">The delivery fee and the platform fee divide across the pool. The block rate is the
+kitchen’s own price for a guaranteed cover count, not a Swiggy funded coupon. Of the ₹73.02 saved,
+₹57.38 is cost the pool removed and ₹14.90 is the kitchen’s rate.</p>
+
+<h3>Swiggy’s side</h3>
+
+<table class="d">
+  <caption>Swiggy’s economics on the same twenty three meals</caption>
+  <tr><th>Measure</th><th class="n">23 solo orders</th><th class="n">One pool</th></tr>
+  <tr><td>Gross order value</td><td class="n">₹3,427</td><td class="n">₹3,427</td></tr>
+  <tr><td>Rider trips</td><td class="n">23</td><td class="n">1</td></tr>
+  <tr><td>Delivery cost to Swiggy</td><td class="n">₹1,035</td><td class="n">₹133</td></tr>
+  <tr><td>Delivery cost per order</td><td class="n">₹45.00</td><td class="n">₹5.78</td></tr>
+  <tr><td>Contribution per order</td><td class="n">₹3.53</td><td class="n">₹28.39</td></tr>
+  <tr class="tot"><td>Contribution margin</td><td class="n">2.4%</td><td class="n">19.1%</td></tr>
+</table>
+<p class="note">Contribution here is per order on a ₹149 basket, not Swiggy’s blended food delivery
+contribution margin of 7.7 percent of gross order value, which is struck across all basket sizes.
+The comparison that matters is the first column against the second, on identical food.</p>
+
+<div class="big">
+  <div><div class="v">₹28.39</div><div class="l">Contribution per order in a pool, against ₹3.53 on the same order placed alone</div></div>
+  <div><div class="v">87%</div><div class="l">Reduction in Swiggy’s delivery cost on the same food</div></div>
+  <div><div class="v">22</div><div class="l">Rider trips released, not cut, per pool of twenty three</div></div>
+</div>
+
+<h3>How the economics move with pool size</h3>
+
+<table class="d">
+  <caption>Engine output across pool sizes, ₹149 orders</caption>
+  <tr><th>Pool size</th><th>Tier</th><th class="n">Student pays</th><th class="n">Student saves</th><th class="n">Swiggy cost per order</th><th class="n">Contribution per order</th></tr>
+  <tr><td class="n">1</td><td class="nw">Open</td><td class="n">₹216</td><td class="n">₹0</td><td class="n">₹45.00</td><td class="n">₹3.52</td></tr>
+  <tr><td class="n">6</td><td class="nw">Open</td><td class="n">₹166</td><td class="n">₹50</td><td class="n">₹10.83</td><td class="n">₹25.19</td></tr>
+  <tr><td class="n">14</td><td class="nw">Block rate</td><td class="n">₹145</td><td class="n">₹71</td><td class="n">₹6.93</td><td class="n">₹27.67</td></tr>
+  <tr><td class="n">23</td><td class="nw">Single drop</td><td class="n">₹143</td><td class="n">₹73</td><td class="n">₹5.78</td><td class="n">₹28.39</td></tr>
+  <tr><td class="n">40</td><td class="nw">Prep batch</td><td class="n">₹134</td><td class="n">₹82</td><td class="n">₹5.03</td><td class="n">₹28.88</td></tr>
+</table>
+<p class="note">Most of the gain is captured by the sixth student. A pool does not need to be large
+to be worth running, which matters because early pools will be small.</p>
+
+<h2><span class="n">6</span>How this maps to Swiggy’s stated margin levers</h2>
+
+<p>This is the part of the case we would most want a Swiggy reviewer to test, because it is not
+our framing. It is Swiggy’s.</p>
+
+<p>Swiggy attributed last quarter’s food delivery margin improvement to advertising led
+monetisation on one side, and on the other to delivery efficiencies, specifically higher order
+density and shorter delivery distances. A campus pool is a device for manufacturing both at once.
+Twenty three orders arrive at one address inside one window, and the rider walks one staircase
+instead of driving between twenty three drops.</p>
+
+<table class="d">
+  <caption>Swiggy’s own levers against what a pool does to them</caption>
+  <tr><th>Swiggy’s stated lever</th><th>What a campus pool does</th></tr>
+  <tr><td>Higher order density</td><td>Twenty three orders at one address in one window, permanently, without spend</td></tr>
+  <tr><td>Shorter delivery distances</td><td>One gate, one handover point, no per drop travel inside the building</td></tr>
+  <tr><td>Operating leverage on fleet utilisation</td><td>Twenty two trips released per pool, available for other demand in the same hour</td></tr>
+  <tr><td>Frequency, the metric that has not moved</td><td>Attacks the fee wall that stops a ₹149 order being placed at all</td></tr>
+  <tr><td>Low average order value viability, Bolt and 99 Store</td><td>Makes a small basket profitable through density rather than through scale</td></tr>
+</table>
+
+<p>Swiggy improved contribution by ₹28 per order across five quarters of hard operating work. A
+pool of twenty three moves contribution on that order by ₹24.86 through arithmetic that needs no
+new infrastructure. We state that comparison carefully: the ₹28 is a blended improvement across
+every order on the platform and ours is one order type in one setting. The point is the size of
+the prize, not an equivalence.</p>
+
+<h2><span class="n">7</span>Market size, from the bottom up</h2>
+
+<p>We size this as a reach ceiling rather than a forecast, and we label it as such, because an
+adoption curve we have not measured would be a guess dressed as a number.</p>
+
+<table class="d">
+  <caption>Reach ceiling, built from stated assumptions</caption>
+  <tr><th>Input</th><th class="n">Value</th><th>Basis</th></tr>
+  <tr><td>Campuses already verified by Swiggy</td><td class="n">3,500</td><td>Swiggy campus coverage, stated as a ceiling</td></tr>
+  <tr><td>Active hostellers per campus</td><td class="n">800</td><td>Assumption, pilot will measure</td></tr>
+  <tr><td>Pooled orders per student per month</td><td class="n">6</td><td>Assumption, against platform frequency of 4.01</td></tr>
+  <tr><td>Average students per pool</td><td class="n">14</td><td>Assumption, conservative against 23 in the model</td></tr>
+  <tr><td>Spend per student per order</td><td class="n">₹140</td><td>Assumption</td></tr>
+  <tr class="tot"><td>Annual pooled order value at full reach</td><td class="n">₹30 crore</td><td>Arithmetic on the rows above</td></tr>
+</table>
+<p class="note">Every row except the first is an assumption we have not yet measured. The pilot in
+section 10 exists to replace them with observed figures, including the ones that would weaken
+this case.</p>
+
+<p>The number worth more attention than the order value is the fleet capacity released. At the
+assumptions above, pooling removes on the order of two million rider trips a year. That capacity
+is not cut, it is freed for demand in the same hour, which is the form of operating leverage
+Swiggy is already reporting against.</p>
+
+<h2><span class="n">8</span>Why this has to be Swiggy</h2>
+
+<p>The fair test for any student proposal is whether somebody else could ship it first. Four
+alternatives exist and each one fails on something specific.</p>
+
+<table class="d">
+  <caption>What each alternative cannot do</caption>
+  <tr><th>Approach</th><th>Where it fails</th></tr>
+  <tr><td>A group ordering feature inside any delivery app</td><td>Splits the bill after the fact. One person still pays first and chases the rest, and the platform still dispatches per order</td></tr>
+  <tr><td>A standalone campus app</td><td>No restaurant supply, no rider fleet, no payments, and it has to win a habit students already have elsewhere</td></tr>
+  <tr><td>A payments app with split features</td><td>Settles money but cannot consolidate the order, so no delivery cost is removed</td></tr>
+  <tr><td>A competing delivery platform</td><td>Technically able, but has not opened an agent interface across food, quick commerce, dining and events at once</td></tr>
+</table>
+
+<p>MESA Campus works because all four surfaces are reachable through one protocol with one
+identity. Swiggy is currently the only platform in India where that is true. Our developer access
+to all four servers is approved and the prototype calls them live today, which is why the pilot
+can begin in week one rather than beginning with a request for permission.</p>
+
+<h2><span class="n">9</span>Risks, hardest first</h2>
+
+<p>We list the two risks that could end the idea before the ones that merely need work.</p>
+
+<h3>The window is the product risk</h3>
+
+<p>Pooling asks a student to wait. If the window is too long the pool does not fill because nobody
+will wait, and if it is too short it does not fill because nobody has joined. We do not know the
+right window and we are not going to claim we do. The pilot measures join rate against window
+length directly, and if no window length produces a viable join rate then the idea does not work
+and we would rather find that in week two than in month six.</p>
+
+<h3>Cannibalisation is the commercial risk</h3>
+
+<p>A pooled order can replace an order that would have been placed anyway at full fee. Our own
+model assumes a thirty five percent substitution rate against gross new demand, which is why the
+projected frequency figure is a net 3.9 added orders rather than a gross 6. If true substitution
+is much higher, contribution per order improves but platform revenue per student does not, and
+the case weakens considerably. This is the single number we would most want measured against a
+control block.</p>
+
+<table class="d">
+  <caption>Remaining risks and the response to each</caption>
+  <tr><th>Risk</th><th>Response</th></tr>
+  <tr><td>Kitchen cannot batch twenty three covers reliably</td><td>Pools open only against kitchens that opt in, with a cover ceiling per window set by the kitchen</td></tr>
+  <tr><td>A pool fails to fund before the window closes</td><td>Nothing is placed and no money moves. Collected shares are refunded, which is why collection precedes the order</td></tr>
+  <tr><td>Block captain stops organising</td><td>Two paid captains per campus, and the agent opens pools on a schedule without a human initiating</td></tr>
+  <tr><td>Gate handover becomes a queue</td><td>Collection by name at a fixed pool point, which is how campus mail and parcels already work</td></tr>
+  <tr><td>Swiggy platform rules on cancellation and cash on delivery</td><td>Surfaced in the interface before payment rather than explained afterwards</td></tr>
+</table>
+
+<h2><span class="n">10</span>Pilot, and what would prove us wrong</h2>
+
+<p>One campus, four blocks, four weeks, against a control block ordering the way it does now. The
+pilot is designed to be falsifiable, so each measure below has a figure that would make us stop.</p>
+
+<table class="d">
+  <caption>Pilot measures and failure thresholds</caption>
+  <tr><th>Measure</th><th>What we expect</th><th>What would stop us</th></tr>
+  <tr><td>Join rate per open window</td><td>Enough joins to clear six students</td><td>Pools consistently below six</td></tr>
+  <tr><td>Fee per head</td><td>Roughly ninety percent below solo</td><td>Under fifty percent, the pitch collapses</td></tr>
+  <tr><td>Substitution against the control block</td><td>Around thirty five percent</td><td>Above sixty percent</td></tr>
+  <tr><td>Rider trips per hundred meals</td><td>A large reduction</td><td>No measurable reduction</td></tr>
+  <tr><td>Repeat in the following week</td><td>A majority of joiners return</td><td>A minority return, so it was novelty</td></tr>
+</table>
+
+<p>Rollout after a successful pilot does not need a field team. Each campus is run by two paid
+student block captains who own onboarding and keep the windows running, which is the same
+structure that already organises campus group orders informally.</p>
+
+<h2><span class="n">11</span>What exists today, and what is still a projection</h2>
+
+<p>We separate these deliberately, because a submission that blurs them is asking to be trusted
+rather than checked.</p>
+
+<h3>Built and verifiable</h3>
+<ul>
+  <li>A working prototype of all five surfaces, calling Swiggy Food, Instamart, Dineout and
+    Scenes live through the Model Context Protocol with the reviewer’s own credentials.</li>
+  <li>The pooling and splitting engine, implemented twice and tested for exact agreement, with
+    property based tests over hundreds of randomly generated pools.</li>
+  <li>An HTTP API, a database schema, a conformance harness that verifies the protocol client
+    against a real server, and a continuous integration pipeline that runs all of it.</li>
+  <li>Write operations are deliberately excluded. A Swiggy order placed through the agent cannot
+    be cancelled, so a reviewer opening a shared link cannot create a real charge.</li>
+</ul>
+
+<h3>Projection, not measurement</h3>
+<ul>
+  <li>Join rate, substitution rate, repeat rate and pool size. All four are assumptions until the
+    pilot runs.</li>
+  <li>Hostellers per campus, orders per student per month and spend per order, which drive the
+    reach ceiling in section 7.</li>
+  <li>Kitchen willingness to quote a block rate at a guaranteed cover count. Modelled at ten
+    percent, not yet negotiated.</li>
+</ul>
+
+<h2><span class="n">12</span>The ask</h2>
+
+<p>One campus and four weeks. Swiggy already has the fleet, the kitchens, the payments and the
+agent interface. What is missing is permission to run one block on it and the willingness to read
+the result honestly, including a result that says no.</p>
+
+<footer class="src">
+  <strong>Sources for every Swiggy figure cited above</strong>
+  <ul>
+    <li>Swiggy Q2 FY2027 shareholder letter. Food delivery gross order value ₹10,054 crore, up
+      17.7 percent year on year. Contribution margin 7.7 percent of gross order value. Adjusted
+      EBITDA ₹341 crore at 3.4 percent of gross order value. Monthly transacting users 19.8
+      million. Platform frequency 4.10, 4.04, 4.01, 3.92, 4.01 across the five quarters to
+      Q2 FY2027. Margin improvement attributed to advertising led monetisation, higher order
+      density and shorter delivery distances. Bolt and the 99 Store together more than a quarter
+      of food delivery volumes.</li>
+    <li>Swiggy Q1 FY2027 shareholder letter. Contribution improved by ₹28 per order across five
+      quarters. Monthly transacting users 19.2 million.</li>
+    <li>Swiggy Q2 FY2026 commentary. Total cost of service to users, delivery and membership
+      charges together, held at about five to six percent of average order value for three years.</li>
+    <li>Swiggy Builders Club Model Context Protocol documentation. Four servers across Food,
+      Instamart, Dineout and Scenes. Order placement under cash on delivery cannot be cancelled.</li>
+  </ul>
+  <p style="margin-top:3mm">All economics in sections 5 and 7 are computed by the engine included
+  with this submission and are reproducible by running its test suite.</p>
+</footer>
+
+</div>
+</body>
+</html>
