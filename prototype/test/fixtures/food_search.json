@@ -1,0 +1,20 @@
+{
+  "restaurants": [
+    {
+      "id": "sample-food-01",
+      "name": "Campus Kitchen (Ad)",
+      "cuisines": [
+        "North Indian",
+        "Biryani"
+      ],
+      "avgRating": 4.3,
+      "costForTwo": "₹400 for two",
+      "areaName": "North Campus",
+      "distanceKm": 1.6,
+      "deliveryTimeMinutes": 38,
+      "availabilityStatus": "OPEN"
+    }
+  ],
+  "total": 1,
+  "totalRestaurants": 3
+}

@@ -1,0 +1,42 @@
+/* =====================================================================
+   MESA Campus · motion
+
+   Every animation below answers an action or shows a change of state.
+   Nothing here plays merely to prove the page is alive.
+
+   Removed in the anti slop pass, and why:
+     sheen sweep across progress bars   decorated a bar that already
+                                        carried its value by width
+     staggered entrance on every block  identical reveals, six deep.
+                                        the reading order already works
+     floating emoji on add and pay      confetti. carried no state
+     pulsing ring on every status dot   now only on the one pool that
+                                        is actually open
+     hover lift on every panel          movement without meaning
+   ===================================================================== */
+
+/* the pool filling. the single authored moment on the page, and the
+   only thing that animates without being asked, because the count
+   genuinely changes while you watch it. */
+@keyframes mesa-count{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes mesa-live{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* navigation inside the phone: shows which way you moved */
+@keyframes mesa-push{from{opacity:0;transform:translate3d(22px,0,0)}to{opacity:1;transform:none}}
+@keyframes mesa-pop-back{from{opacity:0;transform:translate3d(-16px,0,0)}to{opacity:1;transform:none}}
+
+/* a reply arriving, and an item landing in the pool */
+@keyframes mesa-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes mesa-seat{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* the rider's route drawing itself: shows one trip, not many */
+@keyframes mesa-route{to{stroke-dashoffset:0}}
+
+.m-arrive{animation:mesa-arrive .36s var(--ease-out) both}
+.m-seat{animation:mesa-seat .3s var(--ease-spring) both}
+.m-count{animation:mesa-count .34s var(--ease-out)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}

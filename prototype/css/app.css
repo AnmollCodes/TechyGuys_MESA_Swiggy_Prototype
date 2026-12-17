@@ -1,0 +1,542 @@
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote,dl,dd,ul,ol,pre,table{margin:0}
+ul,ol{padding:0;list-style:none}
+table{border-collapse:collapse;width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+
+body{
+  font-family:var(--font-ui);
+  background:var(--field);
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:2px}
+.panel :focus-visible,.view :focus-visible{outline-color:var(--ink)}
+
+/* =====================================================================
+   THE FIELD
+   No radial lights, no gradient wash, no texture. One flat orange.
+   It needs no help, and anything floating behind it would have no
+   source to come from.
+   ===================================================================== */
+.studio{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+
+/* ---- top bar: status of the running system, nothing decorative ---- */
+.topbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:15px clamp(16px,3.4vw,40px);
+  border-bottom:1.5px solid var(--field-lo);
+  position:sticky;top:0;z-index:40;background:var(--field);
+}
+.brand{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:-.025em}
+.brand span{font-family:var(--font-ui);font-weight:500;font-size:13px;color:#FFD2BC;margin-left:9px}
+.topbar .sp{flex:1}
+
+/* status chips carry live state, so they stay. they read as data, not
+   as labels: value first, in the data face. */
+.chip{
+  display:inline-flex;align-items:baseline;gap:7px;
+  font-family:var(--font-data);font-size:11px;
+  color:#FFD2BC;white-space:nowrap;
+}
+.chip b{color:#fff;font-weight:700}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#FFD2BC;
+  align-self:center;flex:none}
+.chip .dot.live{background:#fff;animation:mesa-live 2.4s var(--ease) infinite}
+.chip .dot.sim{background:#FFA876}
+.chip .dot.off{background:var(--field-lo)}
+
+.seg{display:flex;border:1.5px solid #fff;border-radius:3px;overflow:hidden}
+.seg button{padding:5px 13px;font-size:12px;font-weight:700;color:#fff;
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--field)}
+
+/* =====================================================================
+   HERO
+   The headline is the design here, not a neutral delivery of words.
+   No eyebrow above it, no pill beside it, no accent on one word.
+   ===================================================================== */
+.hero{padding:clamp(34px,6vw,76px) clamp(16px,3.4vw,40px) clamp(26px,4vw,44px);
+  max-width:1460px;margin:0 auto;width:100%}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(44px,8.6vw,118px);
+  font-weight:800;line-height:.88;letter-spacing:-.045em;
+  max-width:15ch;
+}
+.hero h1 .l2{display:block;color:#FFD2BC}
+.hero .stand{
+  display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,54px);
+  margin-top:clamp(22px,3.4vw,40px);
+  padding-top:clamp(18px,2.4vw,26px);
+  border-top:1.5px solid var(--field-lo);
+}
+.hero .stand p{font-size:15px;line-height:1.56;max-width:46ch;color:#FFE4D6}
+.hero .stand p b{color:#fff;font-weight:700}
+
+/* =====================================================================
+   STAGE
+   ===================================================================== */
+.stage{
+  flex:1;display:grid;gap:clamp(20px,2.6vw,34px);
+  grid-template-columns:minmax(0,392px) minmax(0,1fr);
+  align-items:start;
+  padding:0 clamp(16px,3.4vw,40px) clamp(40px,6vw,80px);
+  max-width:1460px;margin:0 auto;width:100%;
+}
+.stage.solo{grid-template-columns:minmax(0,392px);justify-content:center}
+.stage.solo .panel{display:none}
+
+/* =====================================================================
+   THE PHONE
+   The one quiet object on a loud page, and the only thing that casts
+   a shadow, because it is the only thing physically above the field.
+   ===================================================================== */
+.phone-wrap{position:sticky;top:94px}
+.phone{
+  width:100%;max-width:392px;margin:0 auto;aspect-ratio:392/800;
+  background:#1A0A00;border-radius:44px;padding:10px;
+  box-shadow:0 30px 60px rgba(90,26,0,.44),0 2px 0 rgba(255,255,255,.22);
+  position:relative;
+}
+.screen-host{position:absolute;inset:10px;border-radius:35px;overflow:hidden;
+  background:var(--sw-bg);display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  width:104px;height:26px;border-radius:999px;background:#1A0A00;z-index:30}
+.statusbar{height:44px;flex:none;display:flex;align-items:flex-end;
+  justify-content:space-between;padding:0 19px 7px;
+  font-size:12.5px;font-weight:700;color:var(--sw-ink);
+  transition:color .3s var(--ease);position:relative;z-index:20}
+.statusbar.inv{color:#fff}
+.statusbar .right{display:flex;gap:5px;align-items:center;font-size:10.5px}
+
+.viewport{flex:1;position:relative;overflow:hidden;background:var(--sw-bg)}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--sw-bg);
+  opacity:0;pointer-events:none;padding-bottom:84px;
+  -webkit-overflow-scrolling:touch}
+.view.on{opacity:1;pointer-events:auto;animation:mesa-push .32s var(--ease-out)}
+.view.on.back{animation:mesa-pop-back .32s var(--ease-out)}
+.view::-webkit-scrollbar{width:0}
+
+/* ---- tab bar ---- */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:60px;z-index:25;
+  background:#fff;border-top:1px solid var(--sw-line);display:flex;align-items:center}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:9.5px;font-weight:700;color:var(--sw-faint);position:relative;padding-top:5px;
+  transition:color .2s var(--ease)}
+.tab svg{width:19px;height:19px;stroke-width:1.9}
+.tab[aria-selected="true"]{color:var(--sw-ink)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;top:0;left:50%;
+  transform:translateX(-50%);width:22px;height:2.5px;background:var(--sw-ink)}
+.tab-new{position:absolute;top:1px;left:50%;transform:translateX(16px);
+  background:var(--sw-orange);color:#fff;font-size:6.5px;font-weight:800;
+  letter-spacing:.04em;padding:1.5px 3.5px;border-radius:2px}
+
+/* ---- app header ---- */
+.apphead{background:var(--sw-orange);padding:3px 16px 14px;color:#fff;position:relative}
+.apphead .loc{display:flex;align-items:flex-start;gap:7px}
+.apphead .loc h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:5px}
+.apphead .loc p{font-size:11.5px;opacity:.92;margin-top:1px}
+.apphead .av{margin-left:auto;width:33px;height:33px;border-radius:50%;flex:none;
+  background:rgba(255,255,255,.2);display:grid;place-items:center;
+  font-size:11px;font-weight:800;border:1.5px solid rgba(255,255,255,.44)}
+.searchbar{margin-top:12px;background:#fff;border-radius:10px;height:41px;
+  display:flex;align-items:center;gap:9px;padding:0 12px;
+  color:var(--sw-faint);font-size:13px}
+.searchbar svg{width:16px;height:16px;flex:none;color:var(--sw-orange)}
+
+.sec-t{font-size:13px;font-weight:800;color:var(--sw-ink);letter-spacing:-.015em;
+  padding:17px 16px 9px}
+.sec{padding:0 16px 16px}
+
+/* ---- MESA banner. was a purple gradient, which is the single most
+       generated-looking thing a page can contain. it is now Swiggy's
+       own dark ink with the brand orange, which is what a first party
+       surface inside this app would actually use. ---- */
+.mesa-banner{margin:13px 16px 0;border-radius:13px;padding:14px 15px;
+  background:var(--sw-ink);color:#fff;position:relative;overflow:hidden}
+.mesa-banner::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--sw-orange)}
+.mesa-banner .k{font-size:10px;font-weight:700;color:#FFB071;
+  display:flex;align-items:center;gap:6px}
+.mesa-banner .k i{width:5px;height:5px;border-radius:50%;background:#FFB071;
+  display:block;animation:mesa-live 2.4s infinite}
+.mesa-banner h3{font-size:15.5px;font-weight:800;margin-top:6px;
+  letter-spacing:-.02em;line-height:1.3;min-height:1.3em}
+.mesa-banner p{font-size:12px;color:rgba(255,255,255,.76);margin-top:5px;line-height:1.5}
+.mesa-banner .why{margin-top:8px;font-family:var(--font-data);font-size:10px;
+  color:rgba(255,255,255,.52)}
+
+/* ---- pool ---- */
+.pool{margin:13px 16px 0;border:1px solid var(--sw-line);border-radius:13px;
+  overflow:hidden;background:#fff}
+.pool-top{background:#FFF3E9;padding:8px 13px;display:flex;align-items:center;
+  justify-content:space-between}
+.pool-top .st{font-size:11px;font-weight:800;color:var(--sw-orange-ink);
+  display:flex;align-items:center;gap:6px}
+.pool-top .st i{width:6px;height:6px;border-radius:50%;background:var(--sw-green);
+  display:block;animation:mesa-live 2.2s infinite}
+.pool-top .cd{font-family:var(--font-data);font-size:11.5px;font-weight:500;color:var(--sw-muted)}
+.pool-top .cd b{color:var(--sw-ink);font-weight:700}
+.pool-body{padding:13px}
+.kit{display:flex;gap:11px;align-items:center}
+.kit .logo{width:50px;height:50px;border-radius:11px;flex:none;display:grid;
+  place-items:center;font-weight:800;font-size:15px;color:#fff;letter-spacing:-.02em}
+.kit h4{font-size:14.5px;font-weight:800;color:var(--sw-ink);letter-spacing:-.015em}
+.kit .meta{display:flex;align-items:center;gap:6px;margin-top:4px;
+  font-size:11.5px;color:var(--sw-muted)}
+.rate{background:var(--sw-green);color:#fff;font-size:10.5px;font-weight:800;
+  padding:1.5px 5px;border-radius:3px;display:inline-flex;align-items:center;gap:2px}
+
+.bar{height:5px;border-radius:3px;background:var(--sw-line);margin-top:13px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--sw-orange);
+  transition:width .8s var(--ease-out)}
+.bar-l{display:flex;justify-content:space-between;margin-top:7px;
+  font-size:11.5px;color:var(--sw-muted)}
+.bar-l b{color:var(--sw-ink);font-weight:800;font-family:var(--font-data)}
+
+.faces{display:flex;align-items:center;margin-top:11px}
+.face{width:25px;height:25px;border-radius:50%;border:2px solid #fff;margin-right:-7px;
+  display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;flex:none}
+.faces .more{font-size:11.5px;color:var(--sw-muted);margin-left:14px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  height:44px;border-radius:10px;background:var(--sw-orange);color:#fff;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;margin-top:13px;
+  transition:background .18s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{background:var(--sw-line);color:var(--sw-faint)}
+.btn.ghost{background:#fff;color:var(--sw-orange);border:1.5px solid var(--sw-orange)}
+.btn.sm{height:37px;font-size:12.5px;margin-top:9px}
+
+/* ---- tiles. icons are drawn, not emoji ---- */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 16px}
+.tile{border:1px solid var(--sw-line);border-radius:11px;padding:12px;
+  background:#fff;text-align:left;width:100%;transition:border-color .18s var(--ease)}
+.tile:hover{border-color:var(--sw-orange)}
+.tile svg{width:20px;height:20px;color:var(--sw-orange);stroke-width:1.8}
+.tile h5{font-size:12.5px;font-weight:800;color:var(--sw-ink);margin-top:8px}
+.tile p{font-size:10.5px;color:var(--sw-muted);margin-top:3px;line-height:1.42}
+
+/* ---- menu ---- */
+.vtop{position:sticky;top:0;z-index:12;background:#fff;
+  border-bottom:1px solid var(--sw-line);padding:12px 16px;
+  display:flex;align-items:center;gap:11px}
+.vtop .bk{font-size:18px;color:var(--sw-ink);line-height:1;flex:none}
+.vtop h3{font-size:15px;font-weight:800;color:var(--sw-ink);letter-spacing:-.02em}
+.vtop p{font-size:10.5px;color:var(--sw-muted);margin-top:1px}
+
+.item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--sw-line-soft)}
+.item .info{flex:1;min-width:0}
+.veg{width:14px;height:14px;border:1.5px solid var(--sw-veg);border-radius:2px;
+  display:grid;place-items:center;flex:none}
+.veg::after{content:"";width:6.5px;height:6.5px;border-radius:50%;background:var(--sw-veg)}
+.veg.nv{border-color:var(--sw-nonveg)}
+.veg.nv::after{border-radius:0;width:0;height:0;background:none;
+  border-left:3.5px solid transparent;border-right:3.5px solid transparent;
+  border-bottom:6px solid var(--sw-nonveg)}
+.bs{font-size:9.5px;font-weight:800;color:#E07C00;margin-top:4px;display:block}
+.item h5{font-size:14px;font-weight:700;color:var(--sw-ink);margin-top:5px;letter-spacing:-.01em}
+.item .pr{font-size:13.5px;font-weight:700;color:var(--sw-ink);margin-top:5px;
+  font-family:var(--font-data)}
+.item .ds{font-size:11.5px;color:var(--sw-muted);margin-top:5px;line-height:1.45}
+.item .act{width:90px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px}
+.thumb{width:90px;height:76px;border-radius:10px;display:grid;place-items:center}
+.thumb svg{width:30px;height:30px;stroke-width:1.5}
+.add{width:82px;height:32px;border-radius:7px;background:#fff;
+  border:1px solid var(--sw-line);color:var(--sw-green-ink);font-size:13px;
+  font-weight:800;display:grid;place-items:center;margin-top:-16px;
+  position:relative;z-index:2;transition:all .18s var(--ease)}
+.add:active{transform:scale(.95)}
+.add.in{background:var(--sw-green-ink);color:#fff;border-color:var(--sw-green-ink)}
+.pk{font-size:9.5px;color:var(--sw-faint);font-family:var(--font-data)}
+
+/* ---- bill. rules, not boxes. figures in the data face so they line up ---- */
+.bill{margin:13px 16px;border:1px solid var(--sw-line);border-radius:12px;
+  overflow:hidden;background:#fff}
+.bill-h{padding:12px 14px;border-bottom:1px solid var(--sw-line);
+  font-size:12.5px;font-weight:800;color:var(--sw-ink);
+  display:flex;justify-content:space-between;align-items:baseline}
+.bill-h span{font-size:10.5px;color:var(--sw-muted);font-weight:500}
+.row{display:flex;justify-content:space-between;padding:7px 14px;
+  font-size:12.5px;color:var(--sw-muted);align-items:baseline}
+.row b{color:var(--sw-ink);font-weight:600;font-family:var(--font-data);font-size:12px}
+.row.split{color:var(--sw-green-ink)}
+.row.split b{color:var(--sw-green-ink);font-weight:700}
+.row s{color:var(--sw-faint);margin-right:6px;font-weight:400}
+.row.tot{border-top:1px solid var(--sw-line);margin-top:4px;padding:11px 14px;
+  font-size:14px;font-weight:800;color:var(--sw-ink)}
+.row.tot b{font-size:16px;font-weight:800}
+.saved{background:#E8F7EF;padding:10px 14px;font-size:12px;
+  color:var(--sw-green-ink);font-weight:700}
+.note{padding:10px 14px;font-size:10.5px;color:var(--sw-faint);line-height:1.55;
+  background:var(--sw-grey)}
+
+/* ---- track ---- */
+.track-map{height:160px;background:#EAF3EC;position:relative;overflow:hidden}
+.step{display:flex;gap:12px;padding:11px 16px}
+.step .dot{width:10px;height:10px;border-radius:50%;background:var(--sw-line);
+  flex:none;margin-top:3px}
+.step.on .dot{background:var(--sw-green)}
+.step h5{font-size:12.5px;font-weight:700;color:var(--sw-ink)}
+.step p{font-size:11px;color:var(--sw-muted);margin-top:2px}
+.step.off h5{color:var(--sw-faint)}
+
+/* ---- chat ---- */
+.chat{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cm{max-width:84%;padding:9px 12px;border-radius:14px;font-size:12.5px;
+  line-height:1.5;white-space:pre-wrap;word-break:break-word;
+  animation:mesa-arrive .32s var(--ease-out) both}
+.cm.m{background:var(--sw-grey);color:var(--sw-ink);align-self:flex-start;
+  border-bottom-left-radius:4px}
+.cm.u{background:var(--sw-orange);color:#fff;align-self:flex-end;
+  border-bottom-right-radius:4px}
+.chat-in{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--sw-line);
+  position:sticky;bottom:0;background:#fff}
+.chat-in input{flex:1;height:37px;border-radius:999px;border:1px solid var(--sw-line);
+  padding:0 14px;font-size:12.5px;color:var(--sw-ink);outline:none;background:var(--sw-grey)}
+.chat-in input:focus{border-color:var(--sw-orange);background:#fff}
+.chat-in button{width:37px;height:37px;border-radius:50%;background:var(--sw-orange);
+  color:#fff;display:grid;place-items:center;flex:none}
+.chat-in button svg{width:16px;height:16px;color:#fff;stroke-width:2}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 16px}
+.card{border:1px solid var(--sw-line);border-radius:11px;overflow:hidden;
+  background:#fff;text-align:left}
+.card .top{height:62px;display:grid;place-items:center;background:var(--sw-grey)}
+.card .top svg{width:26px;height:26px;color:var(--sw-muted);stroke-width:1.5}
+.card .bd{padding:9px 10px}
+.card h5{font-size:12px;font-weight:800;color:var(--sw-ink);letter-spacing:-.01em}
+.card p{font-size:10px;color:var(--sw-muted);margin-top:3px;line-height:1.4}
+.card .pz{font-family:var(--font-data);font-size:11.5px;font-weight:700;
+  color:var(--sw-ink);margin-top:4px}
+.lowb{font-size:8.5px;font-weight:800;color:#fff;background:var(--sw-red);
+  padding:1.5px 4px;border-radius:2px}
+.slot{display:inline-flex;padding:6px 12px;border:1px solid var(--sw-line);
+  border-radius:7px;font-size:11.5px;font-weight:700;color:var(--sw-ink);
+  margin:0 7px 7px 0;transition:all .18s var(--ease)}
+.slot[aria-pressed="true"]{background:var(--sw-ink);color:#fff;border-color:var(--sw-ink)}
+
+.empty{padding:38px 24px;text-align:center;color:var(--sw-faint)}
+.empty h4{font-size:14px;font-weight:800;color:var(--sw-muted)}
+.empty p{font-size:11.5px;margin-top:5px;line-height:1.5}
+
+.cartbar{position:absolute;left:10px;right:10px;bottom:68px;z-index:26;
+  background:var(--sw-green-ink);color:#fff;border-radius:11px;height:46px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 15px;
+  transform:translateY(80px);opacity:0;pointer-events:none;visibility:hidden;
+  transition:transform .34s var(--ease-spring),opacity .22s var(--ease),visibility .22s}
+.cartbar.on{transform:none;opacity:1;pointer-events:auto;visibility:visible}
+.cartbar .l{font-size:11px;opacity:.88}
+.cartbar .r{font-size:13.5px;font-weight:800;font-family:var(--font-data)}
+
+.toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);
+  background:var(--sw-ink);color:#fff;font-size:11.5px;font-weight:600;
+  padding:9px 15px;border-radius:999px;z-index:40;opacity:0;
+  transition:all .3s var(--ease-spring);pointer-events:none;max-width:84%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* =====================================================================
+   PANELS
+   White ticket stock on the orange field. They are sheets, not cards:
+   no shadow, no border, no glass. The field separates them, which is
+   what the field is for.
+   ===================================================================== */
+.panel{display:flex;flex-direction:column;gap:clamp(14px,2vw,22px);min-width:0}
+.sheet{background:var(--stock);color:var(--ink);border-radius:4px;overflow:hidden}
+.sheet>h2{
+  font-family:var(--font-display);font-size:20px;font-weight:700;
+  letter-spacing:-.03em;padding:17px 20px 0;
+}
+.sheet>h2 small{display:block;font-family:var(--font-ui);font-size:12.5px;
+  font-weight:400;color:var(--ink-soft);letter-spacing:0;margin-top:5px;line-height:1.5}
+.sheet .body{padding:15px 20px 19px}
+.sheet .body>p{font-size:13px;line-height:1.62;color:var(--ink-soft);max-width:66ch}
+.sheet .body>p+p{margin-top:9px}
+.sheet .body b{color:var(--ink);font-weight:700}
+
+/* ---- the numbers. a table, because these are figures meant to be
+       compared down a column. six separate tiles made that impossible. ---- */
+.figs{width:100%;font-family:var(--font-data);font-size:13px}
+.figs th{text-align:left;font-family:var(--font-ui);font-size:11px;font-weight:700;
+  color:var(--ink-soft);padding:0 0 8px;border-bottom:1.5px solid var(--ink)}
+.figs th.n,.figs td.n{text-align:right;font-variant-numeric:tabular-nums}
+.figs td{padding:10px 0;border-bottom:1px solid var(--rule)}
+.figs tr:last-child td{border-bottom:0}
+.figs td.k{font-family:var(--font-ui);font-size:12.5px;color:var(--ink);font-weight:500}
+.figs td.was{color:var(--ink-soft)}
+.figs td.now{font-weight:700;color:var(--field)}
+.figs .big td{padding:14px 0}
+.figs .big td.k{font-size:14px;font-weight:700}
+.figs .big td.now{font-size:21px;letter-spacing:-.02em}
+.figs .big td.was{font-size:15px}
+
+/* ---- ladder. numbered because it genuinely is a sequence ---- */
+.ladder{display:flex;flex-direction:column}
+.rung{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:baseline;
+  padding:10px 0;border-bottom:1px solid var(--rule);transition:color .3s var(--ease)}
+.rung:last-child{border-bottom:0}
+.rung .n{font-family:var(--font-data);font-size:13px;color:var(--ink-soft)}
+.rung .l{font-size:13px;font-weight:500;color:var(--ink-soft)}
+.rung .g{font-family:var(--font-data);font-size:11.5px;color:var(--ink-soft)}
+.rung.hit .n,.rung.hit .l{color:var(--field);font-weight:700}
+.rung.hit .g{color:var(--ink)}
+
+/* ---- call log. chronological, so timestamps lead ---- */
+.logscroll{max-height:228px;overflow-y:auto;padding:0 20px 18px}
+.logscroll::-webkit-scrollbar{width:3px}
+.logscroll::-webkit-scrollbar-thumb{background:var(--rule)}
+.logline{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:baseline;
+  padding:5px 0;border-bottom:1px solid var(--rule);
+  font-family:var(--font-data);font-size:11px;animation:mesa-arrive .26s var(--ease-out) both}
+.logline:last-child{border-bottom:0}
+.logline .t{color:var(--ink-soft);font-size:10px}
+.logline .m{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logline .m i{font-style:normal;color:var(--field)}
+.logline .v{font-size:10px;color:var(--ink-soft)}
+.logline .v.live{color:var(--field);font-weight:700}
+.logline .v.err{color:#B3261E;font-weight:700}
+
+/* ---- servers ---- */
+.srv{width:100%;font-size:12.5px}
+.srv td{padding:9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.srv tr:last-child td{border-bottom:0}
+.srv .nm{font-weight:600;color:var(--ink)}
+.srv .ep{font-family:var(--font-data);font-size:11px;color:var(--ink-soft);
+  padding-left:14px}
+.srv .rt{text-align:right;font-family:var(--font-data);font-size:11px;color:var(--ink-soft)}
+.srv .rt.ok{color:var(--field);font-weight:700}
+
+/* ---- presence ---- */
+.pres{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pres .p{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+  border-radius:999px;background:var(--salt);font-size:12px;color:var(--ink);
+  animation:mesa-seat .28s var(--ease-spring) both}
+.pres .p b{width:5px;height:5px;border-radius:50%;background:var(--field);display:block}
+.pres .p.you{background:var(--field);color:#fff}
+.pres .p.you b{background:#fff}
+.pres .hint{font-size:12px;color:var(--ink-soft);line-height:1.5;max-width:44ch}
+
+/* ---- the honesty note. on the field, not in a tinted warning box ---- */
+.truth{padding:clamp(18px,2.6vw,26px) 0 0;border-top:1.5px solid var(--field-lo)}
+.truth h3{font-family:var(--font-display);font-size:16px;font-weight:700;
+  letter-spacing:-.02em;color:#fff}
+.truth p{font-size:12.5px;line-height:1.62;color:#FFE4D6;margin-top:7px;max-width:62ch}
+.truth p b{color:#fff;font-weight:700}
+
+.foot{padding:20px clamp(16px,3.4vw,40px) 34px;border-top:1.5px solid var(--field-lo);
+  font-size:12px;color:#FFD2BC;line-height:1.6;max-width:1460px;margin:0 auto;width:100%}
+
+@media (max-width:1040px){
+  .stage{grid-template-columns:minmax(0,1fr);max-width:600px}
+  .phone-wrap{position:static}
+  .phone{max-width:372px}
+}
+@media (max-width:520px){
+  .phone{max-width:100%;border-radius:38px;padding:8px}
+  .screen-host{inset:8px;border-radius:31px}
+  .topbar{gap:9px;padding:12px 14px}
+  .brand span{display:none}
+  .hero h1{font-size:clamp(38px,12vw,56px)}
+  .sheet>h2{font-size:18px;padding:15px 16px 0}
+  .sheet .body{padding:13px 16px 16px}
+  .logscroll{padding:0 16px 15px}
+}
+
+/* log verdicts other than live/err read as quiet, because a fallback is
+   not an error and must not look like a success either */
+.logline .v.rules,.logline .v.local,.logline .v.simulated{color:var(--ink-soft)}
+
+/* The platform's ordering terms, stated on the screen where money is
+   about to move rather than buried in a footer. */
+.terms{margin:0 16px 10px;padding:9px 11px;border-left:2.5px solid var(--sw-orange);
+  background:var(--sw-grey);font-size:11px;line-height:1.5;color:var(--sw-muted)}
+.logline .v.refused{color:#B3261E;font-weight:700}
+
+/* The hero used to run out at fifteen characters and leave the right
+   half of a very loud orange field empty. It now carries the one number
+   that is actually changing while you read, which is the claim the page
+   is making. Live data, not an ornament. */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);
+  gap:clamp(24px,4vw,64px);align-items:end}
+.hero-live{border-top:1.5px solid var(--field-lo);padding-top:16px}
+.hl-n{font-family:var(--font-display);font-size:clamp(60px,7vw,96px);font-weight:800;
+  line-height:.86;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.hl-l{font-size:13px;color:#FFE4D6;margin-top:7px}
+.hl-bar{height:5px;background:var(--field-lo);margin-top:15px;overflow:hidden}
+.hl-bar i{display:block;height:100%;background:#fff;width:0;transition:width .8s var(--ease-out)}
+.hl-foot{display:flex;justify-content:space-between;gap:12px;margin-top:9px;
+  font-size:12px;color:#FFD2BC}
+.hl-foot span:last-child{font-family:var(--font-data)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-live{max-width:320px}
+}
+
+/* Block Rack: the floor's shared basket, shown where the goods are */
+.rackbar{margin:0 16px;border:1px solid var(--sw-line);border-radius:11px;padding:11px 13px;
+  display:none;align-items:center;gap:11px;flex-wrap:wrap;background:var(--sw-grey)}
+.rackbar.on{display:flex}
+.rb-l{font-size:12px;color:var(--sw-muted)}
+.rb-l b{color:var(--sw-ink);font-weight:800;font-family:var(--font-data)}
+.rb-r{font-size:13px;font-weight:800;color:var(--sw-ink);font-family:var(--font-data);
+  margin-left:auto;text-align:right}
+.rb-r span{display:block;font-family:var(--font-ui);font-size:10px;font-weight:500;
+  color:var(--sw-faint);margin-top:2px}
+.add.rack{width:100%;margin-top:7px}
+
+/* a confirmed booking is a state, so it looks like one */
+.done-card{border:1px solid var(--sw-green);border-radius:12px;padding:15px;background:#F2FBF6}
+.done-k{font-size:10.5px;font-weight:800;color:var(--sw-green-ink)}
+.done-card h4{font-size:15px;font-weight:800;color:var(--sw-ink);margin-top:6px;letter-spacing:-.02em}
+.done-card p{font-size:12px;color:var(--sw-muted);margin-top:4px}
+.done-n{font-size:10.5px;line-height:1.5;color:var(--sw-faint);margin-top:8px}
+
+.leave{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--sw-muted);
+  border:1px solid var(--sw-line);border-radius:7px;padding:5px 11px;flex:none}
+.leave:hover{color:var(--sw-red);border-color:var(--sw-red)}
+
+.searchbar input{flex:1;border:0;outline:none;background:none;font-size:13px;
+  color:var(--sw-ink);min-width:0}
+.searchbar input::placeholder{color:var(--sw-faint)}
+
+/* Connector state. Each surface carries its own fix, because one
+   generic failure banner hides the action that would resolve it. */
+.mcp-state{font-size:12.5px;line-height:1.5;color:var(--ink-soft);
+  padding:0 0 12px;border-bottom:1.5px solid var(--ink);margin-bottom:4px}
+.mcp-state.live{color:var(--field);font-weight:600}
+.srv .hintrow{font-size:11.5px;color:var(--ink-soft);padding:0 0 9px;
+  border-bottom:1px solid var(--rule)}
+.howto{margin-top:14px;border-top:1px solid var(--rule);padding-top:11px}
+.howto summary{font-size:12.5px;font-weight:600;cursor:pointer;color:var(--field)}
+.howto ol{margin-top:10px;padding-left:18px;list-style:decimal}
+.howto li{font-size:12px;line-height:1.7;color:var(--ink-soft);margin-bottom:7px}
+.howto code{font-family:var(--font-data);font-size:11px;background:var(--salt);
+  padding:1px 5px;border-radius:3px;color:var(--ink)}
+.howto p{font-size:11.5px;line-height:1.6;color:var(--ink-soft);margin-top:9px}
+
+/* The real tool names a connector reports, shown so the manifest can be
+   pinned to them instead of guessed at. */
+.srv .toolrow{padding:0 0 10px;border-bottom:1px solid var(--rule)}
+.srv .toolrow code{display:inline-block;font-family:var(--font-data);font-size:10.5px;
+  background:var(--salt);color:var(--ink);padding:2px 6px;border-radius:3px;margin:0 4px 4px 0}
+.copytools{margin-top:12px;font-size:12px;font-weight:600;color:var(--field);
+  border:1.5px solid var(--field);border-radius:4px;padding:7px 13px;background:none}
+.copytools:hover{background:var(--field);color:#fff}
+
+/* Shown only when the viewer's own Swiggy connectors answered. */
+.live-badge{display:none;font-size:11px;font-weight:700;color:var(--field);
+  background:#fff;border-radius:3px;padding:3px 9px;white-space:nowrap}
+.live-badge.on{display:inline-block}
+
+/* The address opt in. Browsing is live without it; this only unlocks
+   menus and Instamart, which the platform gates on a saved address. */
+.optin{margin-top:14px;padding:13px 14px;border:1.5px solid var(--field);border-radius:4px}
+.optin b{font-size:13px;font-weight:700;color:var(--ink)}
+.optin p{font-size:11.5px;line-height:1.6;color:var(--ink-soft);margin:6px 0 10px}

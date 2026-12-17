@@ -1,0 +1,10 @@
+[
+ {
+  "type": "text",
+  "text": "Sample parser fixture. Select a product variant before adding it to a basket."
+ },
+ {
+  "type": "text",
+  "text": "{\"query\": \"sample noodles\", \"nextOffset\": \"1\", \"products\": [{\"displayName\": \"Classic Instant Noodles\", \"brand\": \"PantryCo\", \"inStock\": true, \"isAvail\": true, \"variations\": [{\"spinId\": \"SAMPLESPIN01\", \"skuId\": \"SAMPLESKU01\", \"quantityDescription\": \"420 g x 2\", \"displayName\": \"Classic Instant Noodles\", \"brandName\": \"PantryCo\", \"price\": {\"mrp\": 180, \"offerPrice\": 156, \"unitLevelPrice\": \"18.6/100 g\"}, \"isInStockAndAvailable\": true, \"variantInStock\": true, \"maxQuantity\": 3}], \"productId\": \"SAMPLEPRODUCT01\", \"parentProductId\": \"SAMPLEPARENT01\", \"isPromoted\": false}, {\"displayName\": \"Wholegrain Masala Noodles\", \"brand\": \"PantryCo Foods\", \"inStock\": true, \"isAvail\": true, \"variations\": [{\"spinId\": \"SAMPLESPIN02\", \"skuId\": \"SAMPLESKU02\", \"quantityDescription\": \"290 g x 2\", \"displayName\": \"Wholegrain Masala Noodles\", \"brandName\": \"PantryCo Foods\", \"price\": {\"mrp\": 232, \"offerPrice\": 232, \"unitLevelPrice\": \"40/100 g\"}, \"isInStockAndAvailable\": true, \"variantInStock\": true, \"maxQuantity\": 1}], \"productId\": \"SAMPLEPRODUCT02\", \"parentProductId\": \"SAMPLEPARENT02\", \"isPromoted\": false}, {\"displayName\": \"Cup Noodles\", \"brand\": \"PantryCo\", \"inStock\": true, \"isAvail\": true, \"variations\": [{\"spinId\": \"SAMPLESPIN03\", \"skuId\": \"SAMPLESKU03\", \"quantityDescription\": \"70 g\", \"displayName\": \"Cup Noodles\", \"brandName\": \"PantryCo\", \"price\": {\"mrp\": 60, \"offerPrice\": 60, \"unitLevelPrice\": \"85.7/100 g\"}, \"isInStockAndAvailable\": true, \"variantInStock\": true, \"maxQuantity\": 6}], \"productId\": \"SAMPLEPRODUCT03\", \"parentProductId\": \"SAMPLEPARENT03\", \"isPromoted\": false}], \"similarProducts\": []}"
+ }
+]

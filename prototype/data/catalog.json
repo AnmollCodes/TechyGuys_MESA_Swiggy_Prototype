@@ -1,0 +1,102 @@
+{
+  "_note": "Kitchen names are invented for this prototype so that no real business has prices or ratings attributed to it. Menu taxonomy, price bands, packing charges and fee structure follow Swiggy's real published patterns.",
+  "campus": {
+    "id": "pit",
+    "name": "Pragati Institute of Technology",
+    "city": "Pune",
+    "students": 4200,
+    "blocks": [
+      { "id": "a", "name": "A Block", "rooms": 180, "students": 320 },
+      { "id": "b", "name": "B Block", "rooms": 180, "students": 310 },
+      { "id": "c", "name": "C Block, Hostel 4", "rooms": 210, "students": 380 },
+      { "id": "d", "name": "D Block", "rooms": 160, "students": 290 },
+      { "id": "pg", "name": "PG Annexe", "rooms": 90, "students": 140 }
+    ],
+    "gate": { "name": "Hostel 4 main gate", "note": "single drop point for pooled orders" }
+  },
+  "mess": {
+    "tonight": "Khichdi",
+    "weekday": "Wednesday",
+    "history": ["Khichdi", "Khichdi", "Dal rice", "Khichdi", "Khichdi", "Pulao"],
+    "closes": "21:00"
+  },
+  "kitchens": [
+    {
+      "id": "k_tandoor", "name": "Tandoor Tales", "initials": "TT",
+      "cuisines": ["North Indian", "Biryani"], "rating": 4.3, "ratingCount": "2.1K",
+      "km": 0.8, "mins": 24, "costForTwo": 300, "hue": 24,
+      "tags": ["block rate", "bulk ready"], "blockRate": 0.10,
+      "menu": [
+        { "title": "Student set menus", "items": [
+          { "id": "m1", "name": "Chicken Biryani Set", "desc": "Hyderabadi dum biryani, raita, salan", "price": 149, "packing": 10, "veg": false, "bestseller": true },
+          { "id": "m2", "name": "Paneer Biryani Set", "desc": "Dum biryani, raita, gravy", "price": 139, "packing": 10, "veg": true, "bestseller": true },
+          { "id": "m3", "name": "Dal Khichdi Upgrade", "desc": "Ghee khichdi, papad, pickle, curd", "price": 89, "packing": 8, "veg": true }
+        ]},
+        { "title": "Mains", "items": [
+          { "id": "m4", "name": "Butter Chicken", "desc": "Half portion, 2 rotis", "price": 199, "packing": 12, "veg": false },
+          { "id": "m5", "name": "Paneer Butter Masala", "desc": "Half portion, 2 rotis", "price": 169, "packing": 12, "veg": true },
+          { "id": "m6", "name": "Veg Thali", "desc": "Dal, sabzi, 3 roti, rice, salad", "price": 129, "packing": 10, "veg": true }
+        ]},
+        { "title": "Add ons", "items": [
+          { "id": "m7", "name": "Gulab Jamun (2)", "price": 49, "packing": 5, "veg": true },
+          { "id": "m8", "name": "Masala Chaas", "price": 35, "packing": 4, "veg": true }
+        ]}
+      ]
+    },
+    {
+      "id": "k_wok", "name": "Wok After Dark", "initials": "WA",
+      "cuisines": ["Chinese", "Momos"], "rating": 4.1, "ratingCount": "1.4K",
+      "km": 1.2, "mins": 28, "costForTwo": 250, "hue": 10,
+      "tags": ["late night"], "blockRate": 0.10,
+      "menu": [
+        { "title": "Student set menus", "items": [
+          { "id": "w1", "name": "Hakka Noodles Set", "desc": "Noodles, chilli paneer, soup", "price": 139, "packing": 10, "veg": true, "bestseller": true },
+          { "id": "w2", "name": "Chicken Fried Rice Set", "desc": "Rice, chilli chicken, soup", "price": 159, "packing": 10, "veg": false }
+        ]},
+        { "title": "Momos", "items": [
+          { "id": "w3", "name": "Steamed Veg Momos (8)", "price": 99, "packing": 8, "veg": true },
+          { "id": "w4", "name": "Chicken Momos (8)", "price": 119, "packing": 8, "veg": false }
+        ]}
+      ]
+    },
+    {
+      "id": "k_roll", "name": "Rollmaster", "initials": "RM",
+      "cuisines": ["Rolls", "Fast Food"], "rating": 4.4, "ratingCount": "3.0K",
+      "km": 0.6, "mins": 19, "costForTwo": 200, "hue": 32,
+      "tags": ["fastest", "block rate"], "blockRate": 0.10,
+      "menu": [
+        { "title": "Student set menus", "items": [
+          { "id": "r1", "name": "Double Roll Combo", "desc": "2 rolls, fries, soft drink", "price": 129, "packing": 8, "veg": false, "bestseller": true },
+          { "id": "r2", "name": "Paneer Roll Combo", "desc": "2 paneer rolls, fries", "price": 119, "packing": 8, "veg": true }
+        ]},
+        { "title": "Rolls", "items": [
+          { "id": "r3", "name": "Chicken Tikka Roll", "price": 89, "packing": 5, "veg": false },
+          { "id": "r4", "name": "Aloo Tikki Roll", "price": 59, "packing": 5, "veg": true }
+        ]}
+      ]
+    }
+  ],
+  "instamart": [
+    { "id": "i1", "name": "Maggi 2 Minute Noodles", "pack": "12 pack", "price": 168, "mrp": 180, "cat": "instant", "low": true },
+    { "id": "i2", "name": "Amul Taaza Milk", "pack": "1 L", "price": 77, "cat": "dairy" },
+    { "id": "i3", "name": "Bread Pav", "pack": "6 pc", "price": 35, "cat": "bakery", "low": true },
+    { "id": "i4", "name": "Tata Tea Gold", "pack": "250 g", "price": 145, "cat": "beverage" },
+    { "id": "i5", "name": "Lays Classic", "pack": "Party pack", "price": 59, "cat": "snacks" },
+    { "id": "i6", "name": "Eggs", "pack": "Tray of 12", "price": 89, "cat": "dairy", "low": true },
+    { "id": "i7", "name": "Dettol Handwash", "pack": "200 ml", "price": 99, "cat": "personal care" },
+    { "id": "i8", "name": "Red Bull", "pack": "250 ml x 4", "price": 440, "cat": "beverage" }
+  ],
+  "venues": [
+    { "id": "v1", "name": "The Study Room Cafe", "area": "FC Road", "km": 3.2, "rating": 4.5, "off": "30% off", "cuisines": ["Cafe", "Continental"] },
+    { "id": "v2", "name": "Deccan Grill House", "area": "Deccan", "km": 4.1, "rating": 4.2, "off": "20% off", "cuisines": ["North Indian", "BBQ"] }
+  ],
+  "slots": ["6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM"],
+  "events": [
+    { "id": "e1", "name": "Open Mic Night", "venue": "Campus Amphitheatre", "when": "Fri 8 PM", "price": 199, "tag": "12 from your block going" },
+    { "id": "e2", "name": "Indie Gig: Static Hour", "venue": "Hard Rock Cafe", "when": "Sat 9 PM", "price": 599, "tag": "Group of 6 unlocks 15% off" }
+  ],
+  "pools": [
+    { "id": "p_c_tonight", "blockId": "c", "kitchenId": "k_tandoor", "minimum": 8, "windowMin": 14, "seedMembers": 22 },
+    { "id": "p_a_tonight", "blockId": "a", "kitchenId": "k_roll", "minimum": 8, "windowMin": 22, "seedMembers": 6 }
+  ]
+}

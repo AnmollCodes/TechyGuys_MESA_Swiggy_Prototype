@@ -1,0 +1,4 @@
+Found 3 event(s).
+1. Campus Heritage Walk - Student History Tour (eventId: 900000101) - Sample Auditorium · North Campus · Fri, 11 Dec · Starts at ₹475
+2. Open Mic Evening - Campus Comedy Showcase (eventId: 900000102) - Student Commons · Central Campus · Sun, 20 Dec · Starts at ₹125
+3. Winter Food Fair - Campus Food Festival (eventId: 900000103) - Main Lawn · North Campus · Thu, 24 Dec · Starts at ₹2772

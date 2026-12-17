@@ -1,0 +1,50 @@
+/* =====================================================================
+   MESA Campus · tokens
+
+   TWO SYSTEMS, DELIBERATELY SEPARATE.
+
+   Inside the phone is Swiggy's system. It is not mine to restyle, so
+   it keeps Swiggy's product values exactly as the app uses them.
+
+   Around the phone is the case study, which is mine. Its thesis is
+   that Swiggy orange is the page, not an accent on it. Most generated
+   pages reach for a dark field with one bright accent, or cream paper
+   with a display serif. This does neither. It is loud, warm and
+   unmistakably one brand, and it leaves the white phone as the single
+   quiet object in the composition.
+   ===================================================================== */
+:root{
+  /* ---- Swiggy product, inside the phone ---- */
+  --sw-orange:#FC8019;
+  --sw-orange-ink:#E0671A;
+  --sw-ink:#282C3F;
+  --sw-muted:#686B78;
+  --sw-faint:#93959F;
+  --sw-line:#E9E9EB;
+  --sw-line-soft:#F0F0F2;
+  --sw-bg:#FFFFFF;
+  --sw-grey:#F4F4F6;
+  --sw-green:#48C479;
+  --sw-green-ink:#1BA672;
+  --sw-red:#D63A3A;
+  --sw-veg:#0F8A65;
+  --sw-nonveg:#C1272D;
+
+  /* ---- the case study, around the phone ---- */
+  --field:#FF5200;        /* Swiggy master orange. the page itself */
+  --field-lo:#E84A00;     /* the same hue pressed down, for rules on orange */
+  --field-hi:#FF7A3C;     /* lifted, for secondary type on orange */
+  --stock:#FFFFFF;        /* panels. white like a ticket, never cream */
+  --salt:#FFEDE3;         /* Swiggy Salt, the one secondary surface */
+  --ink:#2B1200;          /* warm dark mixed from the orange, not a grey black */
+  --ink-soft:#7A5236;     /* secondary type on white */
+  --rule:#E7D9CE;         /* hairlines inside panels only */
+
+  --font-display:"Bricolage Grotesque","Archivo",system-ui,sans-serif;
+  --font-ui:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-data:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.3,.64,1);
+}

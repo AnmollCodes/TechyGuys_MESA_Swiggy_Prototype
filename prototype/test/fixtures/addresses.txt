@@ -1,0 +1,4 @@
+Found 2 saved addresses (page 1 of 1, showing 2):
+1. [campus] A: North Gate, Sample University, Sample City, India (ID: sample-campus__001)
+2. [home] A: Sample Road, Example City, India (ID: sample-home__002)
+Suggested/preselected address ID: sample-campus__001

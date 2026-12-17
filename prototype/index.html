@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MESA Campus · working prototype</title>
+<meta name="description" content="Campus demand pooling inside the Swiggy app. A working prototype with a live pooling engine, persistent state and real agent reasoning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-campus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5h5v5"/></g>
+<g id="i-food" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a2.5 2.5 0 0 0 5 0V3"/><path d="M8.5 11v10"/><path d="M17 3c-1.5 2-2 4-2 6s.7 3 2 3 2-1 2-3-.5-4-2-6z"/><path d="M17 12v9"/></g>
+<g id="i-im" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2.2l2 11h11.3"/><path d="M7 8h13l-1.6 6.5"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></g>
+<g id="i-dine" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M5.5 9c0 4 2.9 6.5 6.5 6.5S18.5 13 18.5 9"/><path d="M12 15.5V21"/><path d="M8 21h8"/><path d="M8 6c0-1 1-1.4 1-2.4"/><path d="M12 6c0-1 1-1.4 1-2.4"/></g>
+<g id="i-scn" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g>
+<g id="i-search" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+<g id="i-send" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></g>
+<g id="i-box" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4"/><path d="M12 11.5v9"/></g>
+<g id="i-chat" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></g>
+<g id="i-bowl" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M4.5 11c0 4.5 3.3 7.5 7.5 7.5s7.5-3 7.5-7.5"/><path d="M9 7.5c0-1.2 1-1.8 1-3"/><path d="M13.5 7.5c0-1.2 1-1.8 1-3"/></g>
+<g id="i-leg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.2a5 5 0 0 0-6.8 7.1l-3 3a2.3 2.3 0 0 0 3.2 3.2l3-3a5 5 0 0 0 7.1-6.8z"/><path d="M7.9 16.1 5 19"/></g>
+<g id="i-mic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></g>
+<g id="i-table" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h17"/><path d="M5 8.5c0 3.6 3.1 6 7 6s7-2.4 7-6"/><path d="M12 14.5V20"/></g>
+</defs></svg>
+
+<div class="studio">
+
+  <header class="topbar">
+    <div class="brand">MESA Campus<span>working prototype</span></div>
+    <div class="sp"></div>
+    <div class="chip" id="chip-mcp"><span class="dot sim"></span>mcp <b>simulated</b></div>
+    <span class="live-badge" id="live-badge"></span>
+    <div class="chip" id="chip-db"><span class="dot off"></span>store <b>local</b></div>
+    <div class="chip" id="chip-ai"><span class="dot off"></span>agent <b>rules</b></div>
+    <div class="chip" id="chip-room"><span class="dot off"></span>here <b>1</b></div>
+    <div class="seg" role="group" aria-label="Layout">
+      <button id="seg-both" aria-pressed="true">Both</button>
+      <button id="seg-app" aria-pressed="false">App only</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <h1>One rider.<br>One trip.<br>Twenty three dinners.</h1>
+      <aside class="hero-live" aria-live="polite">
+        <div class="hl-n" id="hl-n">22</div>
+        <div class="hl-l">in tonight's pool, C Block</div>
+        <div class="hl-bar"><i id="hl-bar"></i></div>
+        <div class="hl-foot"><span id="hl-next">3 more unlocks prep batch</span><span id="hl-cd">13:58</span></div>
+      </aside>
+    </div>
+    <div class="stand">
+      <p>The students in one hostel block each order dinner on a khichdi night. Ordering separately, Swiggy sends <b id="h-n">23</b> riders and clears <b id="h-solo">2.4%</b> on the lot. Pooled, it sends one and clears <b id="h-pool">19.1%</b>, while every student pays about a third less.</p>
+      <p>Nobody funded a discount. The food is still charged to the person who ate it. <b>The only thing that changed is the number of trips.</b> The phone on the left is running that engine right now. Join the pool and the figures move with you.</p>
+    </div>
+  </section>
+
+  <main class="stage" id="stage">
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen-host">
+          <div class="statusbar inv" id="statusbar">
+            <span>9:41</span>
+            <span class="right"><span>5G</span><span>100%</span></span>
+          </div>
+
+          <div class="viewport" id="viewport">
+
+            <section class="view on" id="v-home">
+              <div class="apphead">
+                <div class="loc">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                  <div>
+                    <h2>C Block, Hostel 4</h2>
+                    <p>Pragati Institute of Technology</p>
+                  </div>
+                  <div class="av">RS</div>
+                </div>
+                <div class="searchbar"><svg viewBox="0 0 24 24" stroke-width="2"><use href="#i-search"/></svg><input id="q-home" placeholder="Search pools, dishes or blocks" autocomplete="off" aria-label="Search pools, dishes or blocks"></div>
+              </div>
+
+              <div class="mesa-banner">
+                <div class="k"><i></i>MESA</div>
+                <h3 id="banner-h">Reading tonight's mess menu</h3>
+                <p>MESA watches the mess menu and the block's own pattern, and opens a pool only when it is worth opening.</p>
+                <div class="why" id="banner-w">waiting for the agent</div>
+              </div>
+
+              <div class="pool" id="home-pool"></div>
+
+              <div class="sec-t">Also on your block tonight</div>
+              <div class="tiles">
+                <button class="tile" data-nav="im"><svg viewBox="0 0 24 24"><use href="#i-box"/></svg><h5>Block Rack</h5><p>Instamart basics the floor is low on</p></button>
+                <button class="tile" data-nav="dine"><svg viewBox="0 0 24 24"><use href="#i-table"/></svg><h5>Dineout</h5><p>Table for six, Saturday</p></button>
+                <button class="tile" data-nav="scn"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg><h5>Open Mic</h5><p>Twelve from your block going</p></button>
+                <button class="tile" data-nav="chat"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg><h5>Ask MESA</h5><p>Why this pool, how the split works</p></button>
+              </div>
+              <div style="height:18px"></div>
+            </section>
+
+            <section class="view" id="v-pool">
+              <div class="vtop"><button class="bk" data-back aria-label="Back">&#8592;</button>
+                <div><h3>Tonight's pool</h3><p>One order, one trip, split fairly</p></div>
+                <button class="leave" id="btn-leave">Leave</button></div>
+              <div id="pool-menu"></div>
+            </section>
+
+            <section class="view" id="v-cart">
+              <div class="vtop"><button class="bk" data-back aria-label="Back">&#8592;</button>
+                <div><h3>Your share</h3><p>You pay for what you ordered</p></div></div>
+              <div id="cart-body"></div>
+            </section>
+
+            <section class="view" id="v-track">
+              <div class="vtop"><button class="bk" data-back aria-label="Back">&#8592;</button>
+                <div><h3>Pool order</h3><p>One rider, one drop</p></div></div>
+              <div id="track-body"></div>
+            </section>
+
+            <section class="view" id="v-chat">
+              <div class="vtop"><button class="bk" data-back aria-label="Back">&#8592;</button>
+                <div><h3>MESA</h3><p>Answers from tonight's live numbers</p></div></div>
+              <div class="chat" id="chat-log"></div>
+              <div class="chat-in">
+                <input id="chat-input" placeholder="Ask about tonight" autocomplete="off" aria-label="Ask MESA">
+                <button id="chat-send" aria-label="Send"><svg viewBox="0 0 24 24"><use href="#i-send"/></svg></button>
+              </div>
+            </section>
+
+            <section class="view" id="v-food">
+              <div class="apphead"><div class="loc"><div><h2>Food</h2><p>Kitchens that take block orders</p></div></div>
+                <div class="searchbar"><svg viewBox="0 0 24 24" stroke-width="2"><use href="#i-search"/></svg><input id="q-food" placeholder="Search kitchens" autocomplete="off" aria-label="Search kitchens"></div></div>
+              <div class="sec" id="food-list"></div>
+            </section>
+
+            <section class="view" id="v-im">
+              <div class="apphead" style="background:#6B3FA0"><div class="loc"><div><h2>Instamart</h2><p>Block Rack, what C Block is low on</p></div></div>
+                <div class="searchbar"><svg viewBox="0 0 24 24" stroke-width="2"><use href="#i-search"/></svg><input id="q-im" placeholder="Search Instamart" autocomplete="off" aria-label="Search Instamart"></div></div>
+              <div class="sec-t">Running low on your floor</div>
+              <div class="grid2" id="im-list"></div>
+              <div class="rackbar" id="rack-bar"></div>
+              <div class="sec" style="padding-top:14px"><div class="note" style="border-radius:10px">Block Rack reads what the floor reorders each week and pools one Instamart run instead of forty.</div></div>
+            </section>
+
+            <section class="view" id="v-dine">
+              <div class="apphead" style="background:#1BA672"><div class="loc"><div><h2>Dineout</h2><p>Group tables near campus</p></div></div>
+                <div class="searchbar"><svg viewBox="0 0 24 24" stroke-width="2"><use href="#i-search"/></svg><input id="q-dine" placeholder="Search venues" autocomplete="off" aria-label="Search venues"></div></div>
+              <div class="sec" id="dine-list"></div>
+            </section>
+
+            <section class="view" id="v-scn">
+              <div class="apphead" style="background:#2E2A5C"><div class="loc"><div><h2>Scenes</h2><p>What your campus is going to</p></div></div>
+                <div class="searchbar"><svg viewBox="0 0 24 24" stroke-width="2"><use href="#i-search"/></svg><input id="q-scn" placeholder="Search events" autocomplete="off" aria-label="Search events"></div></div>
+              <div class="sec" id="scn-list"></div>
+            </section>
+
+          </div>
+
+          <button class="cartbar" id="cartbar">
+            <span class="l">Your share so far</span>
+            <span class="r"></span>
+          </button>
+          <div class="toast" id="toast" role="status"></div>
+
+          <nav class="tabbar">
+            <button class="tab" data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24"><use href="#i-campus"/></svg>Campus<span class="tab-new">NEW</span></button>
+            <button class="tab" data-tab="food" aria-selected="false"><svg viewBox="0 0 24 24"><use href="#i-food"/></svg>Food</button>
+            <button class="tab" data-tab="im" aria-selected="false"><svg viewBox="0 0 24 24"><use href="#i-im"/></svg>Instamart</button>
+            <button class="tab" data-tab="dine" aria-selected="false"><svg viewBox="0 0 24 24"><use href="#i-dine"/></svg>Dineout</button>
+            <button class="tab" data-tab="scn" aria-selected="false"><svg viewBox="0 0 24 24"><use href="#i-scn"/></svg>Scenes</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel">
+
+      <div class="sheet">
+        <h2>Tonight, as it stands<small>Recomputed by the engine on every tap. The left column is what happens if everyone orders alone.</small></h2>
+        <div class="body"><table class="figs" id="figs"></table></div>
+      </div>
+
+      <div class="sheet">
+        <h2>What each student unlocks<small>Each step is a real change in cost. At eight the kitchen quotes a block rate because it is one consolidated ticket. At fifteen the rider stops making separate trips.</small></h2>
+        <div class="body"><div class="ladder" id="ladder"></div></div>
+      </div>
+
+      <div class="sheet">
+        <h2>Swiggy MCP, four servers, 62 tools<small>Model Context Protocol over streamable HTTP, OAuth 2.1 with PKCE. The adapter asks each server what tools it reports and routes by intent, so a renamed tool degrades to unavailable rather than to a wrong call.</small></h2>
+        <div class="body"><div class="mcp-state" id="mcp-state">Checking your connectors</div>
+          <table class="srv" id="servers"></table>
+          <button class="copytools" id="copy-tools" style="display:none">Copy the tool names Swiggy reports</button>
+          <div class="optin" id="optin" style="display:none">
+            <b>Want the real menu?</b>
+            <p>Swiggy needs a saved delivery address for menus and Instamart, not just coordinates. Browsing works without it. Linking yours pulls this pool's actual Swiggy menu and prices, read in your browser, never stored and never sent anywhere.</p>
+            <button class="copytools" id="btn-address">Use my saved Swiggy address</button>
+          </div>
+          <details class="howto"><summary>How to connect these</summary>
+            <ol>
+              <li>Open claude.ai, then Settings, then Connectors.</li>
+              <li>Add a custom connector for each surface, using these exact names and URLs:<br>
+                <code>Swiggy Food</code> &rarr; <code>https://mcp.swiggy.com/food</code><br>
+                <code>Swiggy Instamart</code> &rarr; <code>https://mcp.swiggy.com/im</code><br>
+                <code>Swiggy Dineout</code> &rarr; <code>https://mcp.swiggy.com/dineout</code><br>
+                <code>Swiggy Scenes</code> &rarr; <code>https://mcp.swiggy.com/scenes</code></li>
+              <li>Sign in with your Swiggy number and the OTP.</li>
+              <li>Reload this page. The table above turns green and calls go out as you.</li>
+            </ol>
+            <p>Swiggy allowlists <code>claude.ai/api/mcp/auth_callback</code> for this exact flow,
+               so no extra approval is needed to read. Ordering stays gated on their published terms.</p>
+          </details></div>
+        <div class="note-p">Swiggy's reference states three hard rules: ordering is cash on delivery only, a placed order cannot be cancelled, and Dineout takes free bookings only. Those are <b>enforced in the adapter</b>, not left in a footnote. An ordering call that has not acknowledged them is refused before dispatch, and the refusal is written to the log.</div>
+      </div>
+
+      <div class="sheet">
+        <h2>Call log<small>Every call, live and simulated, in the order it happened.</small></h2>
+        <div class="logscroll"><div id="log"></div></div>
+      </div>
+
+      <div class="sheet">
+        <h2>In this pool right now<small>Anyone who has this page open is in tonight's window with you.</small></h2>
+        <div class="body"><div class="pres" id="presence"></div></div>
+      </div>
+
+            <div class="truth">
+        <h3>What is real here, and what is not</h3>
+        <p>The pooling engine, the split arithmetic, the persistence, the agent's reasoning and the presence layer are genuinely running. The engine is covered by fifty nine tests, and a second test proves the browser and the server agree on every bill to the paisa.</p>
+        <p>The simulator is not a shortcut, it is the documented path. Swiggy's own manifest states that third party app development is not permitted while security review is open, and the Builders Club docs say to build against localhost first and submit a recording before production redirects are allowlisted. <b>That is exactly where this sits.</b> Every simulated call says so on its own line in the log, and the adapter is one credential away from live.</p>
+        <p>Kitchen names and the catalogue are invented, so that no real business has prices or ratings attributed to it. <b>This is a student concept, not an official Swiggy product.</b></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    MESA Campus, built for Swiggy Food for Thought 2.0. Confidential, submission use only.
+  </footer>
+</div>
+
+<script type="application/json" id="catalog">
+{
+  "_note": "Kitchen names are invented for this prototype so that no real business has prices or ratings attributed to it. Menu taxonomy, price bands, packing charges and fee structure follow Swiggy's real published patterns.",
+  "campus": {
+    "id": "pit",
+    "name": "Pragati Institute of Technology",
+    "city": "Pune",
+    "students": 4200,
+    "blocks": [
+      { "id": "a", "name": "A Block", "rooms": 180, "students": 320 },
+      { "id": "b", "name": "B Block", "rooms": 180, "students": 310 },
+      { "id": "c", "name": "C Block, Hostel 4", "rooms": 210, "students": 380 },
+      { "id": "d", "name": "D Block", "rooms": 160, "students": 290 },
+      { "id": "pg", "name": "PG Annexe", "rooms": 90, "students": 140 }
+    ],
+    "gate": { "name": "Hostel 4 main gate", "note": "single drop point for pooled orders" }
+  },
+  "mess": {
+    "tonight": "Khichdi",
+    "weekday": "Wednesday",
+    "history": ["Khichdi", "Khichdi", "Dal rice", "Khichdi", "Khichdi", "Pulao"],
+    "closes": "21:00"
+  },
+  "kitchens": [
+    {
+      "id": "k_tandoor", "name": "Tandoor Tales", "initials": "TT",
+      "cuisines": ["North Indian", "Biryani"], "rating": 4.3, "ratingCount": "2.1K",
+      "km": 0.8, "mins": 24, "costForTwo": 300, "hue": 24,
+      "tags": ["block rate", "bulk ready"], "blockRate": 0.10,
+      "menu": [
+        { "title": "Student set menus", "items": [
+          { "id": "m1", "name": "Chicken Biryani Set", "desc": "Hyderabadi dum biryani, raita, salan", "price": 149, "packing": 10, "veg": false, "bestseller": true },
+          { "id": "m2", "name": "Paneer Biryani Set", "desc": "Dum biryani, raita, gravy", "price": 139, "packing": 10, "veg": true, "bestseller": true },
+          { "id": "m3", "name": "Dal Khichdi Upgrade", "desc": "Ghee khichdi, papad, pickle, curd", "price": 89, "packing": 8, "veg": true }
+        ]},
+        { "title": "Mains", "items": [
+          { "id": "m4", "name": "Butter Chicken", "desc": "Half portion, 2 rotis", "price": 199, "packing": 12, "veg": false },
+          { "id": "m5", "name": "Paneer Butter Masala", "desc": "Half portion, 2 rotis", "price": 169, "packing": 12, "veg": true },
+          { "id": "m6", "name": "Veg Thali", "desc": "Dal, sabzi, 3 roti, rice, salad", "price": 129, "packing": 10, "veg": true }
+        ]},
+        { "title": "Add ons", "items": [
+          { "id": "m7", "name": "Gulab Jamun (2)", "price": 49, "packing": 5, "veg": true },
+          { "id": "m8", "name": "Masala Chaas", "price": 35, "packing": 4, "veg": true }
+        ]}
+      ]
+    },
+    {
+      "id": "k_wok", "name": "Wok After Dark", "initials": "WA",
+      "cuisines": ["Chinese", "Momos"], "rating": 4.1, "ratingCount": "1.4K",
+      "km": 1.2, "mins": 28, "costForTwo": 250, "hue": 10,
+      "tags": ["late night"], "blockRate": 0.10,
+      "menu": [
+        { "title": "Student set menus", "items": [
+          { "id": "w1", "name": "Hakka Noodles Set", "desc": "Noodles, chilli paneer, soup", "price": 139, "packing": 10, "veg": true, "bestseller": true },
+          { "id": "w2", "name": "Chicken Fried Rice Set", "desc": "Rice, chilli chicken, soup", "price": 159, "packing": 10, "veg": false }
+        ]},
+        { "title": "Momos", "items": [
+          { "id": "w3", "name": "Steamed Veg Momos (8)", "price": 99, "packing": 8, "veg": true },
+          { "id": "w4", "name": "Chicken Momos (8)", "price": 119, "packing": 8, "veg": false }
+        ]}
+      ]
+    },
+    {
+      "id": "k_roll", "name": "Rollmaster", "initials": "RM",
+      "cuisines": ["Rolls", "Fast Food"], "rating": 4.4, "ratingCount": "3.0K",
+      "km": 0.6, "mins": 19, "costForTwo": 200, "hue": 32,
+      "tags": ["fastest", "block rate"], "blockRate": 0.10,
+      "menu": [
+        { "title": "Student set menus", "items": [
+          { "id": "r1", "name": "Double Roll Combo", "desc": "2 rolls, fries, soft drink", "price": 129, "packing": 8, "veg": false, "bestseller": true },
+          { "id": "r2", "name": "Paneer Roll Combo", "desc": "2 paneer rolls, fries", "price": 119, "packing": 8, "veg": true }
+        ]},
+        { "title": "Rolls", "items": [
+          { "id": "r3", "name": "Chicken Tikka Roll", "price": 89, "packing": 5, "veg": false },
+          { "id": "r4", "name": "Aloo Tikki Roll", "price": 59, "packing": 5, "veg": true }
+        ]}
+      ]
+    }
+  ],
+  "instamart": [
+    { "id": "i1", "name": "Maggi 2 Minute Noodles", "pack": "12 pack", "price": 168, "mrp": 180, "cat": "instant", "low": true },
+    { "id": "i2", "name": "Amul Taaza Milk", "pack": "1 L", "price": 77, "cat": "dairy" },
+    { "id": "i3", "name": "Bread Pav", "pack": "6 pc", "price": 35, "cat": "bakery", "low": true },
+    { "id": "i4", "name": "Tata Tea Gold", "pack": "250 g", "price": 145, "cat": "beverage" },
+    { "id": "i5", "name": "Lays Classic", "pack": "Party pack", "price": 59, "cat": "snacks" },
+    { "id": "i6", "name": "Eggs", "pack": "Tray of 12", "price": 89, "cat": "dairy", "low": true },
+    { "id": "i7", "name": "Dettol Handwash", "pack": "200 ml", "price": 99, "cat": "personal care" },
+    { "id": "i8", "name": "Red Bull", "pack": "250 ml x 4", "price": 440, "cat": "beverage" }
+  ],
+  "venues": [
+    { "id": "v1", "name": "The Study Room Cafe", "area": "FC Road", "km": 3.2, "rating": 4.5, "off": "30% off", "cuisines": ["Cafe", "Continental"] },
+    { "id": "v2", "name": "Deccan Grill House", "area": "Deccan", "km": 4.1, "rating": 4.2, "off": "20% off", "cuisines": ["North Indian", "BBQ"] }
+  ],
+  "slots": ["6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM"],
+  "events": [
+    { "id": "e1", "name": "Open Mic Night", "venue": "Campus Amphitheatre", "when": "Fri 8 PM", "price": 199, "tag": "12 from your block going" },
+    { "id": "e2", "name": "Indie Gig: Static Hour", "venue": "Hard Rock Cafe", "when": "Sat 9 PM", "price": 599, "tag": "Group of 6 unlocks 15% off" }
+  ],
+  "pools": [
+    { "id": "p_c_tonight", "blockId": "c", "kitchenId": "k_tandoor", "minimum": 8, "windowMin": 14, "seedMembers": 22 },
+    { "id": "p_a_tonight", "blockId": "a", "kitchenId": "k_roll", "minimum": 8, "windowMin": 22, "seedMembers": 6 }
+  ]
+}
+</script>
+
+<script src="js/engine.js"></script>
+<script src="js/parse-swiggy.js"></script>
+<script src="js/mcp-swiggy.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/store.js"></script>
+<script src="js/live.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  "use strict";
+  var U = MESA.ui, CAT = JSON.parse(document.getElementById("catalog").textContent);
+  var ic = U.icon;
+
+  function fillFood(q){
+    q = (q||"").toLowerCase();
+    var ks = CAT.kitchens.filter(function(k){
+      return !q || (k.name+" "+k.cuisines.join(" ")).toLowerCase().indexOf(q)!==-1;
+    });
+    if(!ks.length){ U.$("#food-list").innerHTML =
+      '<div class="empty"><h4>No kitchen matches that</h4><p>Try a shorter word.</p></div>'; return; }
+    U.$("#food-list").innerHTML = ks.map(function(k){
+      return '<div class="kit" style="padding:13px 0;border-bottom:1px solid var(--sw-line-soft)">'+
+        '<div class="logo" style="background:'+U.hue(k.hue,46)+'">'+U.esc(k.initials)+'</div>'+
+        '<div style="flex:1;min-width:0"><h4>'+U.esc(k.name)+'</h4>'+
+        '<div class="meta"><span class="rate">'+U.esc(k.rating)+'</span><span>'+U.esc(k.cuisines.join(", "))+'</span></div>'+
+        '<div class="meta" style="margin-top:3px"><span>'+U.esc(k.mins)+' min</span><span>'+U.esc(k.km)+' km</span><span>'+U.rs(k.costForTwo)+' for two</span></div>'+
+        '</div></div>';
+    }).join("");
+
+  }
+
+  U.$$("[data-back]").forEach(function(b){ b.onclick = U.back; });
+  U.$$("[data-nav]").forEach(function(b){ b.onclick = function(){ U.go(b.dataset.nav); }; });
+  U.$$(".tab").forEach(function(t){ t.onclick = function(){ U.go(t.dataset.tab); }; });
+  U.$("#cartbar").onclick = function(){ U.go("cart"); };
+
+  var inp = U.$("#chat-input"), snd = U.$("#chat-send");
+  function send(){ var v = inp.value; if(!v.trim()) return; inp.value=""; MESA.app.sendChat(v); }
+  snd.onclick = send;
+  inp.onkeydown = function(e){ if(e.key === "Enter") send(); };
+
+  var both = U.$("#seg-both"), only = U.$("#seg-app"), stage = U.$("#stage");
+  both.onclick = function(){ stage.classList.remove("solo"); both.setAttribute("aria-pressed","true"); only.setAttribute("aria-pressed","false"); };
+  only.onclick = function(){ stage.classList.add("solo"); only.setAttribute("aria-pressed","true"); both.setAttribute("aria-pressed","false"); };
+
+  // search is real: each box filters its own surface
+  [["home","home"],["food","food"],["im","im"],["dine","dine"],["scn","scn"]].forEach(function(pair){
+    var el = U.$("#q-"+pair[0]); if(!el) return;
+    el.oninput = function(){
+      if(pair[1]==="food" || pair[1]==="home") fillFood(el.value);
+      if(pair[1]!=="food" && pair[1]!=="home") MESA.app.search(pair[1], el.value);
+    };
+  });
+  var lv = U.$("#btn-leave"); if(lv) lv.onclick = function(){ MESA.app.leave(); };
+
+  window.MESA_refreshFood = function(){ fillFood(U.$('#q-food') ? U.$('#q-food').value : ''); };
+  fillFood("");
+  MESA.app.start(CAT);
+})();
+</script>
+</body>
+</html>
