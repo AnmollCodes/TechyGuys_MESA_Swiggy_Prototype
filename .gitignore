@@ -1,0 +1,45 @@
+# Secrets. Never commit a token, a key or a populated env file.
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+config.local.yaml
+
+# Databases and their write-ahead logs
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Build output
+dist/
+build/
+*.egg-info/
+
+# Generated explainer-film output
+film/frames/
+film/*.mp4
+film/*.wav
+
+# Additional local tooling
+.ruff_cache/
+.mypy_cache/
+*.log

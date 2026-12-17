@@ -1,0 +1,52 @@
+# MESA Campus runtime configuration.
+# Nothing in the codebase hardcodes a value that appears here. Change a
+# number in this file and every layer picks it up, including the tests.
+
+app:
+  name: mesa-campus
+  log_level: INFO            # DEBUG | INFO | WARNING | ERROR
+  database_path: mesa.db
+
+# Swiggy platform economics. Every one of these is an auditable
+# assumption rather than a magic number inside a formula.
+pricing:
+  platform_fee: 15           # rupees per order, flagship Swiggy app
+  gst_food: 0.05             # 5% on restaurant food
+  base_delivery: 45          # rupees, single drop to campus
+  trip_cost: 45              # true cost of dispatching one rider once
+  marginal_drop: 4           # true cost of each extra handover at one node
+  take_rate: 0.225           # blended commission and ads
+  substitution: 0.35         # share of pooled orders cannibalising solo
+
+# Threshold ladder. Each rung is a real change in cost, not a promotion.
+ladder:
+  - { at: 1,  kitchen_cut: 0.00, label: "Open" }
+  - { at: 8,  kitchen_cut: 0.10, label: "Block rate" }
+  - { at: 15, kitchen_cut: 0.10, label: "Single drop" }
+  - { at: 25, kitchen_cut: 0.15, label: "Prep batch" }
+
+pool:
+  minimum_members: 8
+  window_minutes: 14
+  prep_minutes: 18
+  ride_minutes: 9
+
+# Swiggy Builders Club. Four servers, 62 tools, MCP over streamable
+# HTTP, OAuth 2.1 with PKCE.
+mcp:
+  base_url: https://mcp.swiggy.com
+  timeout_seconds: 8
+  max_retries: 2
+  surfaces:
+    food:    { path: /food,    tools: 20 }
+    im:      { path: /im,      tools: 16 }
+    dineout: { path: /dineout, tools: 11 }
+    scenes:  { path: /scenes,  tools: 15 }
+
+# Platform rules Swiggy publishes. Enforced in code, not documented in
+# prose: an ordering call that has not acknowledged them is refused
+# before dispatch.
+platform_terms:
+  food.order:   [cod_only, not_cancellable]
+  im.order:     [cod_only, not_cancellable]
+  dineout.book: [free_bookings_only]
